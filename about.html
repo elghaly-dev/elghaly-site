@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" >
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <!-- IAB GPP CMP API (v1.1): no privacy section applies on this site -->
@@ -9,6 +9,11 @@
   <meta name="theme-color" content="#07080c">
   <title>About · elghaly</title>
   <link rel="canonical" href="https://elghaly.dev/about.html">
+  <link rel="alternate" hreflang="en" href="https://elghaly.dev/about.html">
+  <link rel="alternate" hreflang="ar" href="https://elghaly.dev/ar/about.html">
+  <link rel="alternate" hreflang="ru" href="https://elghaly.dev/ru/about.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://elghaly.dev/zh/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://elghaly.dev/about.html">
   <!-- Google tag (gtag.js) — elghaly.dev GA4 + Consent Mode v2 (free, self-hosted) -->
   <script>
     // Consent defaults MUST run before gtag config. Denied until the visitor
@@ -1796,32 +1801,6 @@ main.policy strong {
   margin: -0.5rem 0;
 }
 
-/* Add to Chromebook badge: white (primary) badge, unaltered, >= 50px tall,
-   15px clear space on every side (chromeos.dev badge rules). */
-.cb-badge {
-  margin: 1rem 0 0.5rem;
-}
-
-.footer .cb-badge a {
-  display: inline-block;
-  min-height: 0;
-  padding: 0;
-  margin: 15px;
-  line-height: 0;
-  text-decoration: none;
-  border-radius: 6px;
-}
-
-.cb-badge img {
-  display: block;
-  width: 200px;
-  height: 60px;
-}
-
-.cb-legal {
-  font-size: 0.75rem;
-  opacity: 0.8;
-}
   </style>
   <!-- /inline:css/glass.css -->
   <link rel="preload" href="/fonts/cinzel-500-wordmark.woff2" as="font" type="font/woff2" crossorigin>
@@ -1852,13 +1831,14 @@ main.policy strong {
         <a class="lang-btn" href="/about.html" hreflang="en" lang="en" aria-current="page">English</a>
         <a class="lang-btn" href="/ru/about.html" hreflang="ru" lang="ru">Русский</a>
         <a class="lang-btn" href="/zh/about.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+        <a class="lang-btn" href="/ar/about.html" hreflang="ar" lang="ar">العربية</a>
       </nav>
     </div>
   </header>
 
   <div class="page-head">
     <h1 class="page-head__title">About</h1>
-    <p class="page-head__tag">Last updated: October 8, 2026</p>
+    <p class="page-head__tag">Last updated: December 12, 2026</p>
   </div>
 
 <main id="main" class="policy">
@@ -1873,9 +1853,11 @@ main.policy strong {
       <ul>
         <li><a href="/plumb">Plumb</a> — self-hosted desk software for Solana, sold as a one-time seat (Starter US$350, Pro US$699, Source US$1,999). You run it on your own server with your own keys; we never hold your keys or your funds.</li>
         <li><a href="/quay">QUAY</a> — for people who run Solana bots. One-time: a Fee review (US$199, your priority-fee and tip settings read against what your public transactions paid and landed at), a Score report (US$49, a read-only note on one mint) and a Flex card pack (US$29, image cards made from text you send). Monthly: QUAY Land (US$149 a month, a written report every week for one bot: landed vs failed, and where tips are wasted) and Node Watch (US$79 a month, an alert message when an RPC or gRPC feed you name goes quiet). The shop charges one month at a time and does not renew automatically.</li>
-        <li><a href="https://glance.elghaly.dev/">Glance</a> and <a href="https://stale.elghaly.dev/">stale</a> — checks for developers: honest status cards for bots, and how far an RPC endpoint is behind.</li>
-        <li><a href="https://iris-35.elghaly.dev/">Iris 35</a> — a help page for people who think their wallet was compromised. No wallet connect.</li>
+        <li><a href="https://glance.elghaly.dev/">Glance</a> and <a href="https://stale.elghaly.dev/">Stale</a> — checks for developers: honest status cards for bots, and how far a Solana RPC endpoint is behind. Both are open source.</li>
+        <li><a href="https://stocklana.elghaly.dev/">Stocklana</a> — stock insight on Solana, read from public data.</li>
+        <li><a href="https://iris-35.elghaly.dev/">Iris</a> — a step-by-step help page for people who think their wallet was compromised. No wallet connect.</li>
       </ul>
+      <p class="build__text"><strong>Upcoming from the studio:</strong> <span lang="ar" dir="rtl">ستار</span> (Satar), a private messaging and prayer companion, and <span lang="ar" dir="rtl">حتحور</span> (Hathor), our next major release. Both are in the workshop; early access is by email at <a href="mailto:support@elghaly.dev">support@elghaly.dev</a>.</p>
     </section>
 
     <section class="section">
