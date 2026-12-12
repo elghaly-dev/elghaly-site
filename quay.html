@@ -220,11 +220,11 @@
   </style>
   <!-- inline:css/glass.css — edit css/glass.css, then: python3 tools/site-kit/sitekit.py inline quay.html css/glass.css -->
   <style>
-/* elghaly.dev pages: night and gold, the palette of the home page.
-   A near-black night, dark lapis cards, ivory headings and text, warm grey
-   for the quieter text, and gold (token --gold, #d4af5a) for the one thing
-   to press on each screen. Ivory on the night is 16:1, warm grey 7:1,
-   gold 9:1.
+/* elghaly.dev pages: the palette of the home page. A near-black night,
+   dark lapis cards, ivory headings and text, warm grey for the quieter
+   text, and Royal Amethyst Purple (token --accent, #c4a1ec) for the one
+   thing to press on each screen. Ivory on the night is 16:1, warm grey
+   7:1; near-black ink on the amethyst button is 9.2:1.
    Phones first: everything below is the iPhone layout, and the
    min-width queries widen it. Inlined into each page by
    tools/site-kit/sitekit.py, so this file is the one to edit. */
@@ -284,11 +284,18 @@
   --line-2: #2b2f40;
   --text: #efe8d8;
   --muted: #a39b88;
-  --gold: #d4af5a;
-  --gold-2: #ecd9a0;
+  --gold: var(--accent);
+  --gold-2: var(--accent-soft);
   --gold-ink: #07080c;
+  /* Royal Amethyst Purple: the one brand accent on every page. --accent is
+     the colour to press, --accent-soft the hover tint, --accent-deep the
+     edge and shadow. --gold/--gold-2 are kept as aliases because older
+     rules (and the inlined copies of this file) still name them. */
+  --accent: #c4a1ec;
+  --accent-soft: #e6d4fa;
+  --accent-deep: #9f7fd1;
   --pos: #7be3b0; /* mint: small positive numbers only, and sparingly */
-  --on-bg-line: rgba(212, 175, 90, 0.22);
+  --on-bg-line: rgba(196, 161, 236, 0.22);
   --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 40px -20px rgba(0, 0, 0, 0.6);
   --shadow-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 26px 52px -22px rgba(0, 0, 0, 0.75);
   --radius: 22px;
@@ -317,7 +324,9 @@ body {
   color: var(--text);
   font: 400 1.0625rem/1.6 var(--font);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip, not hidden: no sideways scroll and no scroll container to trap
+     position: sticky. The homepages match. */
+  overflow-x: clip;
 }
 
 /* The page colour: a fixed layer, because background-attachment: fixed
@@ -585,16 +594,16 @@ a.lang-btn[aria-current="page"] {
 
 /* Gold is for the one thing to press on each screen. */
 .btn--primary {
-  background: var(--gold);
+  background: var(--accent);
   color: var(--gold-ink);
   font-weight: 700;
-  box-shadow: 0 12px 26px -14px rgba(26, 20, 5, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 12px 26px -14px rgba(9, 6, 20, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn--primary:hover {
-  background: var(--gold-2);
+  background: var(--accent-soft);
   transform: translateY(-1px);
-  box-shadow: 0 16px 32px -14px rgba(26, 20, 5, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: 0 16px 32px -14px rgba(9, 6, 20, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .btn--dark {
@@ -619,7 +628,7 @@ a.lang-btn[aria-current="page"] {
 
 .card .btn--dark:hover {
   background: #161a2a;
-  border-color: #3a3424;
+  border-color: #3a2f52;
 }
 
 .btn--sm {
@@ -718,8 +727,8 @@ a.lang-btn[aria-current="page"] {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 10px rgba(212, 175, 90, 0.6);
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(196, 161, 236, 0.6);
 }
 
 .hero__title {
@@ -1058,7 +1067,7 @@ a.card:hover .card__media img {
 
 .event a.event__btn:hover {
   background: #161a2a;
-  border-color: #3a3424;
+  border-color: #3a2f52;
 }
 
 /* Links: a picture or a letter, the name, and the address. */
@@ -1431,8 +1440,8 @@ a.card:hover .card__media img {
   width: 2.4rem;
   height: 2.4rem;
   border-radius: 50%;
-  background: rgba(212, 175, 90, 0.14);
-  color: var(--gold);
+  background: rgba(196, 161, 236, 0.14);
+  color: var(--accent);
   font-weight: 700;
 }
 
@@ -1449,6 +1458,39 @@ a.card:hover .card__media img {
 @media (min-width: 760px) {
   .ticks {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* One "Request quote" button per plan row: a mailto with the plan name
+   already in the subject, so nobody has to type it. */
+.quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.quote:hover,
+.quote:active,
+.quote:focus-visible {
+  background: var(--card-2);
+  border-color: var(--gold);
+  color: var(--text);
+}
+
+@media (max-width: 699px) {
+  .plans td.plans__quote {
+    padding-top: 0.5rem;
   }
 }
 
@@ -1843,7 +1885,27 @@ main.policy strong {
   font-size: 0.75rem;
   opacity: 0.8;
 }
-  </style>
+
+/* The visible last-updated line under a product hero. */
+.phero__updated {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Arabic and RTL ──────────────────────────────────────────────────── */
+/* Cairo everywhere Arabic or RTL is marked, upright, and with no
+   letter-spacing: tracking pulls joined Arabic letters apart. Placed last
+   so it wins over the decorative tracking on headings and buttons. */
+[lang="ar"],
+[dir="rtl"] {
+  font-family: "Cairo", "Geeza Pro", "Noto Naskh Arabic", Tahoma, sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+}
+</style>
   <!-- /inline:css/glass.css -->
   <script type="application/ld+json">
   {
@@ -1960,6 +2022,7 @@ main.policy strong {
         <a class="lang-btn" href="/" hreflang="en" lang="en">English</a>
         <a class="lang-btn" href="/ru/" hreflang="ru" lang="ru">Русский</a>
         <a class="lang-btn" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+        <a class="lang-btn" href="/ar/" hreflang="ar" lang="ar">العربية</a>
       </nav>
     </div>
   </header>
@@ -1974,6 +2037,7 @@ main.policy strong {
           <a class="btn btn--primary" href="#plans">See plans<span class="btn__arrow" aria-hidden="true">→</span></a>
           <a class="btn btn--dark" href="mailto:support@elghaly.dev">Email us</a>
         </p>
+        <p class="phero__updated">Last updated: December 12, 2026</p>
       </div>
       <figure class="phero__art">
         <!-- ART PLACEHOLDER: quay. Swap with tools/art/build_art.py; prompts in tools/art/PROMPTS.md -->
@@ -2044,6 +2108,7 @@ main.policy strong {
             <th scope="col">Plan</th>
             <th scope="col">What you get</th>
             <th scope="col">Billing</th>
+            <th scope="col">Order</th>
           </tr>
         </thead>
         <tbody>
@@ -2051,26 +2116,31 @@ main.policy strong {
             <th scope="row">QUAY Land</th>
             <td>A written report every week for one bot, by email: landed vs failed, and where tips are wasted.</td>
             <td>Monthly &middot; one month at a time</td>
+            <td class="plans__quote"><a class="quote" href="mailto:support@elghaly.dev?subject=Quote%20request%3A%20QUAY%20Land&amp;body=Hello%2C%20I%20would%20like%20a%20quote%20for%20QUAY%20Land.%20It%20is%20the%20QUAY%20product.%20Please%20send%20availability%20and%20ordering%20details.">Request quote</a></td>
           </tr>
           <tr id="plan-node-watch">
             <th scope="row">Node Watch</th>
             <td>An alert message when an RPC or gRPC feed you name goes quiet.</td>
             <td>Monthly &middot; one month at a time</td>
+            <td class="plans__quote"><a class="quote" href="mailto:support@elghaly.dev?subject=Quote%20request%3A%20Node%20Watch&amp;body=Hello%2C%20I%20would%20like%20a%20quote%20for%20Node%20Watch.%20It%20is%20the%20QUAY%20product.%20Please%20send%20availability%20and%20ordering%20details.">Request quote</a></td>
           </tr>
           <tr id="plan-fee-review">
             <th scope="row">Fee review</th>
             <td>One written page: your priority-fee and tip settings, read against what your public transactions paid and landed at.</td>
             <td>One-time</td>
+            <td class="plans__quote"><a class="quote" href="mailto:support@elghaly.dev?subject=Quote%20request%3A%20Fee%20review&amp;body=Hello%2C%20I%20would%20like%20a%20quote%20for%20Fee%20review.%20It%20is%20the%20QUAY%20product.%20Please%20send%20availability%20and%20ordering%20details.">Request quote</a></td>
           </tr>
           <tr id="plan-score-report">
             <th scope="row">Score report</th>
             <td>A read-only note on one mint, from public on-chain data.</td>
             <td>One-time</td>
+            <td class="plans__quote"><a class="quote" href="mailto:support@elghaly.dev?subject=Quote%20request%3A%20Score%20report&amp;body=Hello%2C%20I%20would%20like%20a%20quote%20for%20Score%20report.%20It%20is%20the%20QUAY%20product.%20Please%20send%20availability%20and%20ordering%20details.">Request quote</a></td>
           </tr>
           <tr id="plan-flex-card-pack">
             <th scope="row">Flex card pack</th>
             <td>Image cards made from the text you send. The cards show only what you send.</td>
             <td>One-time</td>
+            <td class="plans__quote"><a class="quote" href="mailto:support@elghaly.dev?subject=Quote%20request%3A%20Flex%20card%20pack&amp;body=Hello%2C%20I%20would%20like%20a%20quote%20for%20Flex%20card%20pack.%20It%20is%20the%20QUAY%20product.%20Please%20send%20availability%20and%20ordering%20details.">Request quote</a></td>
           </tr>
         </tbody>
       </table>
