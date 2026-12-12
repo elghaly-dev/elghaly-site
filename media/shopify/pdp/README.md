@@ -1,7 +1,7 @@
 # Plumb Shopify midnight pack 💡🧠🦅
 
 ## Truth
-- Prices: Starter $350 · Pro $699 · Source $1999
+- Seats: Starter · Pro · Source (price agreed in writing by email)
 - Door: https://plumb-35.elghaly.dev
 - Paste HTML from `html/*-description.html` into Shopify Product → Description → Show HTML
 - `plumb-pdp-starter-layout-vibe.png` = layout vibe ONLY — do NOT use its invented bullet text (wrong claims). Real copy = the HTML files.
