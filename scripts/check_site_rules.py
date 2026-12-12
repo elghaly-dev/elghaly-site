@@ -38,8 +38,9 @@ ADDRESS = "Elghaly LLC, 548 Market St, San Francisco, CA 94104, USA"
 BANNED = re.compile(r"\b(free|safe|safety|AI)\b", re.I)
 # Hits already on main when this check was added (page -> word -> count).
 # The check fails on any hit above these numbers, so nothing new gets in.
-# Empty since the copy was fixed: every hit now fails.
-BANNED_BASELINE = {}
+# Approved exception: the Iris shelf badge on the English homepage is
+# "Free Tool" (Track 1 spec), so that one hit is baseline for index.html only.
+BANNED_BASELINE = {"index.html": {"free": 1}}
 
 SKIP = {".git", ".github", "tools", "fonts", "assets"}
 EXEMPT_FRAGMENTS = (
