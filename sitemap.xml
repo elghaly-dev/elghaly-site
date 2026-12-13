@@ -172,4 +172,49 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://elghaly.dev/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://elghaly.dev/"/>
   </url>
+  <url>
+    <loc>https://elghaly.dev/ar/about.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elghaly.dev/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://elghaly.dev/ru/about.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://elghaly.dev/zh/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://elghaly.dev/ar/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elghaly.dev/about.html"/>
+  </url>
+  <url>
+    <loc>https://elghaly.dev/ar/delivery.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elghaly.dev/delivery.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://elghaly.dev/ru/delivery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://elghaly.dev/zh/delivery.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://elghaly.dev/ar/delivery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elghaly.dev/delivery.html"/>
+  </url>
+  <url>
+    <loc>https://elghaly.dev/ar/privacy.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elghaly.dev/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://elghaly.dev/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://elghaly.dev/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://elghaly.dev/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elghaly.dev/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://elghaly.dev/ar/refund.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elghaly.dev/refund.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://elghaly.dev/ru/refund.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://elghaly.dev/zh/refund.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://elghaly.dev/ar/refund.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elghaly.dev/refund.html"/>
+  </url>
+  <url>
+    <loc>https://elghaly.dev/ar/terms.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elghaly.dev/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://elghaly.dev/ru/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://elghaly.dev/zh/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://elghaly.dev/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elghaly.dev/terms.html"/>
+  </url>
 </urlset>
