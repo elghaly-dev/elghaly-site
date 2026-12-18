@@ -216,11 +216,11 @@
   <link rel="preload" href="/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- inline:css/glass.css — edit css/glass.css, then: python3 tools/site-kit/sitekit.py inline ru/refund.html css/glass.css -->
   <style>
-/* elghaly.dev pages: night and gold, the palette of the home page.
-   A near-black night, dark lapis cards, ivory headings and text, warm grey
-   for the quieter text, and gold (token --gold, #d4af5a) for the one thing
-   to press on each screen. Ivory on the night is 16:1, warm grey 7:1,
-   gold 9:1.
+/* elghaly.dev pages: the palette of the home page. A near-black night,
+   dark lapis cards, ivory headings and text, warm grey for the quieter
+   text, and Royal Amethyst Purple (token --accent, #c4a1ec) for the one
+   thing to press on each screen. Ivory on the night is 16:1, warm grey
+   7:1; near-black ink on the amethyst button is 9.2:1.
    Phones first: everything below is the iPhone layout, and the
    min-width queries widen it. Inlined into each page by
    tools/site-kit/sitekit.py, so this file is the one to edit. */
@@ -280,11 +280,18 @@
   --line-2: #2b2f40;
   --text: #efe8d8;
   --muted: #a39b88;
-  --gold: #d4af5a;
-  --gold-2: #ecd9a0;
+  --gold: var(--accent);
+  --gold-2: var(--accent-soft);
   --gold-ink: #07080c;
+  /* Royal Amethyst Purple: the one brand accent on every page. --accent is
+     the colour to press, --accent-soft the hover tint, --accent-deep the
+     edge and shadow. --gold/--gold-2 are kept as aliases because older
+     rules (and the inlined copies of this file) still name them. */
+  --accent: #c4a1ec;
+  --accent-soft: #e6d4fa;
+  --accent-deep: #9f7fd1;
   --pos: #7be3b0; /* mint: small positive numbers only, and sparingly */
-  --on-bg-line: rgba(212, 175, 90, 0.22);
+  --on-bg-line: rgba(196, 161, 236, 0.22);
   --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 40px -20px rgba(0, 0, 0, 0.6);
   --shadow-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 26px 52px -22px rgba(0, 0, 0, 0.75);
   --radius: 22px;
@@ -313,7 +320,9 @@ body {
   color: var(--text);
   font: 400 1.0625rem/1.6 var(--font);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip, not hidden: no sideways scroll and no scroll container to trap
+     position: sticky. The homepages match. */
+  overflow-x: clip;
 }
 
 /* The page colour: a fixed layer, because background-attachment: fixed
@@ -581,16 +590,16 @@ a.lang-btn[aria-current="page"] {
 
 /* Gold is for the one thing to press on each screen. */
 .btn--primary {
-  background: var(--gold);
+  background: var(--accent);
   color: var(--gold-ink);
   font-weight: 700;
-  box-shadow: 0 12px 26px -14px rgba(26, 20, 5, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 12px 26px -14px rgba(9, 6, 20, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn--primary:hover {
-  background: var(--gold-2);
+  background: var(--accent-soft);
   transform: translateY(-1px);
-  box-shadow: 0 16px 32px -14px rgba(26, 20, 5, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: 0 16px 32px -14px rgba(9, 6, 20, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .btn--dark {
@@ -615,7 +624,7 @@ a.lang-btn[aria-current="page"] {
 
 .card .btn--dark:hover {
   background: #161a2a;
-  border-color: #3a3424;
+  border-color: #3a2f52;
 }
 
 .btn--sm {
@@ -714,8 +723,8 @@ a.lang-btn[aria-current="page"] {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 10px rgba(212, 175, 90, 0.6);
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(196, 161, 236, 0.6);
 }
 
 .hero__title {
@@ -1054,7 +1063,7 @@ a.card:hover .card__media img {
 
 .event a.event__btn:hover {
   background: #161a2a;
-  border-color: #3a3424;
+  border-color: #3a2f52;
 }
 
 /* Links: a picture or a letter, the name, and the address. */
@@ -1427,8 +1436,8 @@ a.card:hover .card__media img {
   width: 2.4rem;
   height: 2.4rem;
   border-radius: 50%;
-  background: rgba(212, 175, 90, 0.14);
-  color: var(--gold);
+  background: rgba(196, 161, 236, 0.14);
+  color: var(--accent);
   font-weight: 700;
 }
 
@@ -1445,6 +1454,39 @@ a.card:hover .card__media img {
 @media (min-width: 760px) {
   .ticks {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* One "Request quote" button per plan row: a mailto with the plan name
+   already in the subject, so nobody has to type it. */
+.quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.quote:hover,
+.quote:active,
+.quote:focus-visible {
+  background: var(--card-2);
+  border-color: var(--gold);
+  color: var(--text);
+}
+
+@media (max-width: 699px) {
+  .plans td.plans__quote {
+    padding-top: 0.5rem;
   }
 }
 
@@ -1839,7 +1881,27 @@ main.policy strong {
   font-size: 0.75rem;
   opacity: 0.8;
 }
-  </style>
+
+/* The visible last-updated line under a product hero. */
+.phero__updated {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Arabic and RTL ──────────────────────────────────────────────────── */
+/* Cairo everywhere Arabic or RTL is marked, upright, and with no
+   letter-spacing: tracking pulls joined Arabic letters apart. Placed last
+   so it wins over the decorative tracking on headings and buttons. */
+[lang="ar"],
+[dir="rtl"] {
+  font-family: "Cairo", "Geeza Pro", "Noto Naskh Arabic", Tahoma, sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+}
+</style>
   <!-- /inline:css/glass.css -->
   <link rel="preload" href="/fonts/cinzel-500-wordmark.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -1853,7 +1915,7 @@ main.policy strong {
 <style id="lic-badges-css">.lic-badges{margin:.75rem 0 0;font-size:.75rem;line-height:1.2}.lic-badges>a,.lic-badges>span{display:inline-flex;align-items:center;min-height:24px;margin:.2rem .15rem;padding:0 .6rem;border:1px solid currentColor;border-radius:999px;color:inherit;vertical-align:middle}.lic-badges>a{text-decoration:underline;text-underline-offset:2px}.lic-badges>span{text-decoration:none}</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Перейти к содержимому</a>
 
       <header class="nav">
     <div class="nav__in">
@@ -1866,7 +1928,7 @@ main.policy strong {
         <a href="/quay">QUAY</a>
       </nav>
       <nav class="lang-switch" aria-label="Language">
-        <a class="lang-btn" href="/ru/refund.html" hreflang="en" lang="en">English</a>
+        <a class="lang-btn" href="/refund.html" hreflang="en" lang="en">English</a>
         <a class="lang-btn" href="/ru/refund.html" hreflang="ru" lang="ru" aria-current="page">Русский</a>
         <a class="lang-btn" href="/zh/refund.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
       </nav>
@@ -1875,7 +1937,7 @@ main.policy strong {
 
   <div class="page-head">
     <h1 class="page-head__title">Возвраты</h1>
-    <p class="page-head__tag">Обновлено: 8 октября 2026</p>
+    <p class="page-head__tag">Обновлено: 12 декабря 2026</p>
   </div>
 
 <main id="main" class="policy">
@@ -1907,7 +1969,7 @@ main.policy strong {
 
     <section class="section">
       <h2 class="section__label">Чем эта страница не является</h2>
-      <p class="build__text">Это политика возвратов, а не обещание результатов. Софт и отчёты продаются as is; сайты не обещают доход или performance. См. <a href="/ru/terms.html">условия</a>.</p>
+      <p class="build__text">Это политика возвратов, а не обещание результатов. Софт и отчёты продаются в том виде, в каком они есть; сайты не обещают доход или производительность. См. <a href="/ru/terms.html">условия</a>.</p>
     </section>
   </main>
 
