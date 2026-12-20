@@ -94,16 +94,19 @@
         bar.id = 'elghaly-consent';
         bar.setAttribute('role', 'dialog');
         bar.setAttribute('aria-live', 'polite');
-        bar.setAttribute('aria-label', 'Cookie consent');
+        bar.setAttribute('aria-label', 'موافقة ملفات تعريف الارتباط');
+        // The banner text is in this page's language.
+        bar.setAttribute('lang', 'ar');
+        bar.setAttribute('dir', 'rtl');
         bar.innerHTML =
           '<div class="ec-inner">' +
-            '<p class="ec-text">We use Google Analytics cookies to understand site traffic. ' +
-            'Accept to allow analytics and ads-related storage, or Reject to keep them off. ' +
-            'See our <a href="/privacy.html">Privacy</a> and ' +
-            '<a href="https://business.safety.google/privacy/" rel="noopener noreferrer" target="_blank">Google Business Data Responsibility</a>.</p>' +
+            '<p class="ec-text">نستخدم ملفات تعريف الارتباط من Google Analytics لفهم زيارات الموقع. ' +
+            'اختر «قبول» للسماح بالتخزين الخاص بالتحليلات والإعلانات، أو «رفض» لإبقائه متوقفًا. ' +
+            'راجع <a href="/ar/privacy.html">الخصوصية</a> و' +
+            '<a href="https://business.safety.google/privacy/" rel="noopener noreferrer" target="_blank">مسؤولية بيانات الأعمال لدى Google</a>.</p>' +
             '<div class="ec-actions">' +
-              '<button type="button" class="ec-btn ec-btn--ghost" data-choice="denied">Reject</button>' +
-              '<button type="button" class="ec-btn ec-btn--primary" data-choice="granted">Accept</button>' +
+              '<button type="button" class="ec-btn ec-btn--ghost" data-choice="denied">رفض</button>' +
+              '<button type="button" class="ec-btn ec-btn--primary" data-choice="granted">قبول</button>' +
             '</div>' +
           '</div>';
         bar.addEventListener('click', function (ev) {
@@ -1915,10 +1918,10 @@ main.policy strong {
 
     <header class="nav">
     <div class="nav__in">
-      <a class="brand" href="/" aria-label="الصفحة الرئيسية elghaly">elghaly</a>
+      <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية elghaly">elghaly</a>
       <a class="nav__badge" href="https://35.elghaly.dev/" rel="noopener noreferrer" title="35 desk"><span class="nav__badge-dot" aria-hidden="true">●</span> 35</a>
       <nav class="nav__links nav__links--always nav__pill" aria-label="الرئيسية">
-        <a href="/#products">المنتجات</a>
+        <a href="/ar/#products">المنتجات</a>
         <a href="https://chatting.elghaly.dev/">دردشة</a>
         <a href="/plumb">Plumb</a>
         <a href="/quay">QUAY</a>
