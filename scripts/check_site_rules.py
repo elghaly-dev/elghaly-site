@@ -2,7 +2,7 @@
 """House-rule checks for elghaly.dev HTML (stdlib only).
 
 Also enforced on every full page: the exact company address in the footer,
-and no banned word (free, safe, safety, AI) in visible text beyond the
+and no banned word (free, safe, safety, AI, only, только) in visible text beyond the
 baseline of hits that were on main when the check was added."""
 import pathlib
 import re
@@ -35,7 +35,7 @@ FORBIDDEN = [
 ADDRESS = "Elghaly LLC, 548 Market St, San Francisco, CA 94104, USA"
 
 # Banned in visible copy (owner rule; the assistant is named «الغالي», never "AI").
-BANNED = re.compile(r"\b(free|safe|safety|AI)\b", re.I)
+BANNED = re.compile(r"\b(free|safe|safety|AI|only|только)\b", re.I)
 # Hits already on main when this check was added (page -> word -> count).
 # The check fails on any hit above these numbers, so nothing new gets in.
 # Empty since the copy was fixed: every hit now fails.
