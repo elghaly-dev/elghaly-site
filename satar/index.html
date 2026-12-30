@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP: the inline script is allowed by its sha256 only; tests/landing-csp.test.mjs fails if the script changes without a new hash. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2cN94Ple7SvY7jFCQG/suHL4dRYy1icqo7+vIxhi4Q4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Satar</title>
+<meta name="description" content="Satar by Wyndham Heaven: check a forward before you trust it. Made for your phone.">
+<meta property="og:title" content="Satar">
+<meta property="og:description" content="Satar by Wyndham Heaven: check a forward before you trust it. Made for your phone.">
+<meta property="og:url" content="https://elghaly.dev/satar/">
+<link rel="canonical" href="https://elghaly.dev/satar/">
+<meta property="og:image" content="https://elghaly.dev/satar/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#07080d">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root {
+    color-scheme: dark;
+    --night: #07080d;
+    --night-2: #0b0d17;
+    --panel: #101322;
+    --ivory: #ece4d1;
+    --ivory-dim: #b9b2a0;
+    --ivory-faint: #8b8574;
+    --gold: #C4A1EC;
+    --gold-deep: #2E4057;
+    --gold-hair: rgba(107, 95, 138, 0.34);
+    --violet: #9a7bff;
+    --violet-deep: #5b3df0;
+    --danger: #ff7a66;
+    --danger-bg: rgba(229, 72, 77, 0.12);
+    --clear: #63cf96;
+    --clear-bg: rgba(63, 178, 127, 0.12);
+    --serif: "Cormorant Garamond", "Times New Roman", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif, serif;
+    --caps: "Marcellus", "Cormorant Garamond", "Noto Serif CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif, serif;
+    --sans: "Jost", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "WenQuanYi Micro Hei", system-ui, sans-serif;
+    --ar: "Amiri", serif;
+    --gold-fill: #C4A1EC;
+    --on-accent: #0a0a08;
+    --pill: #c9a7eb;
+    --pill-ink: #241a33;
+    --pill-soft: #241a33;
+    --hair: rgba(107, 95, 138, 0.22);
+    --hair-soft: rgba(107, 95, 138, 0.14);
+    --tint: rgba(107, 95, 138, 0.10);
+    --field: rgba(7, 8, 13, 0.6);
+    --scrim: rgba(7, 8, 13, 0.97);
+  }
+/* THEMES: light palettes from first-launch onboarding. Each theme
+   remaps the semantic variables; the default (no data-theme) keeps the
+   dark lilac-on-night look. Danger stays deep red #B91C1C on every palette
+   (AA 5.6-6.1:1 on the bases, 6.5:1 on panels). */
+html[data-theme="ivory-gold"] {
+  color-scheme: light;
+  --night: #F5F1E6;
+  --night-2: #EDE6D3;
+  --panel: #FFFDF7;
+  --ivory: #1C1A16;
+  --ivory-dim: #4A4438;
+  --ivory-faint: #6E675C;
+  --gold: #6B5F8A;
+  --gold-deep: #2E4057;
+  --gold-hair: rgba(107, 95, 138, 0.35);
+  --gold-fill: #6B5F8A;
+  --on-accent: #FFFFFF;
+  --violet: #6B5F8A;
+  --violet-deep: #2E4057;
+  --danger: #B91C1C;
+  --danger-bg: rgba(185, 28, 28, 0.08);
+  --clear: #17663F;
+  --clear-bg: rgba(30, 122, 76, 0.10);
+  --pill: #6B5F8A;
+  --pill-ink: #FFFFFF;
+  --pill-soft: #FBF7EC;
+  --hair: rgba(107, 95, 138, 0.35);
+  --hair-soft: rgba(107, 95, 138, 0.18);
+  --tint: rgba(107, 95, 138, 0.10);
+  --field: rgba(255, 255, 255, 0.75);
+  --scrim: rgba(245, 241, 230, 0.97);
+}
+html[data-theme="pearl-sage"] {
+  color-scheme: light;
+  --night: #F0EFEA;
+  --night-2: #E8E7E0;
+  --panel: #FAF9F6;
+  --ivory: #1C1E1A;
+  --ivory-dim: #4A4C44;
+  --ivory-faint: #5F6158;
+  --gold: #5E5380;
+  --gold-deep: #2E4057;
+  --gold-hair: rgba(107, 95, 138, 0.35);
+  --gold-fill: #6B5F8A;
+  --on-accent: #FFFFFF;
+  --violet: #4E5F43;
+  --violet-deep: #3E4D36;
+  --danger: #B91C1C;
+  --danger-bg: rgba(185, 28, 28, 0.08);
+  --clear: #17663F;
+  --clear-bg: rgba(30, 122, 76, 0.10);
+  --pill: #556B47;
+  --pill-ink: #FFFFFF;
+  --pill-soft: #F5F6F1;
+  --hair: rgba(78, 95, 67, 0.35);
+  --hair-soft: rgba(78, 95, 67, 0.18);
+  --tint: rgba(78, 95, 67, 0.10);
+  --field: rgba(255, 255, 255, 0.75);
+  --scrim: rgba(240, 239, 234, 0.97);
+}
+html[data-theme="sand-rose"] {
+  color-scheme: light;
+  --night: #F5EDE3;
+  --night-2: #EEE2D2;
+  --panel: #FFF9F2;
+  --ivory: #1E1A18;
+  --ivory-dim: #4C4440;
+  --ivory-faint: #6E625C;
+  --gold: #5E5380;
+  --gold-deep: #2E4057;
+  --gold-hair: rgba(107, 95, 138, 0.35);
+  --gold-fill: #6B5F8A;
+  --on-accent: #FFFFFF;
+  --violet: #7A4A4A;
+  --violet-deep: #633C3C;
+  --danger: #B91C1C;
+  --danger-bg: rgba(185, 28, 28, 0.08);
+  --clear: #17663F;
+  --clear-bg: rgba(30, 122, 76, 0.10);
+  --pill: #8A5555;
+  --pill-ink: #FFFFFF;
+  --pill-soft: #FBF3EC;
+  --hair: rgba(122, 74, 74, 0.35);
+  --hair-soft: rgba(122, 74, 74, 0.18);
+  --tint: rgba(122, 74, 74, 0.10);
+  --field: rgba(255, 255, 255, 0.75);
+  --scrim: rgba(245, 237, 227, 0.97);
+}
+html[data-theme="sky-silver"] {
+  color-scheme: light;
+  --night: #EDF2F5;
+  --night-2: #E2E9ED;
+  --panel: #F8FAFB;
+  --ivory: #1A1E22;
+  --ivory-dim: #454D54;
+  --ivory-faint: #626C74;
+  --gold: #2E4057;
+  --gold-deep: #1F3A5F;
+  --gold-hair: rgba(46, 64, 87, 0.35);
+  --gold-fill: #6B5F8A;
+  --on-accent: #FFFFFF;
+  --violet: #3F5A70;
+  --violet-deep: #324A5C;
+  --danger: #B91C1C;
+  --danger-bg: rgba(185, 28, 28, 0.08);
+  --clear: #17663F;
+  --clear-bg: rgba(30, 122, 76, 0.10);
+  --pill: #4E6C86;
+  --pill-ink: #FFFFFF;
+  --pill-soft: #F4F7F9;
+  --hair: rgba(63, 90, 112, 0.35);
+  --hair-soft: rgba(63, 90, 112, 0.18);
+  --tint: rgba(63, 90, 112, 0.10);
+  --field: rgba(255, 255, 255, 0.75);
+  --scrim: rgba(237, 242, 245, 0.97);
+}
+html[data-theme="cream-teal"] {
+  color-scheme: light;
+  --night: #FDF8F0;
+  --night-2: #F5EDE0;
+  --panel: #FFFBF5;
+  --ivory: #1A1E1C;
+  --ivory-dim: #464A45;
+  --ivory-faint: #666B63;
+  --gold: #6B5F8A;
+  --gold-deep: #2E4057;
+  --gold-hair: rgba(107, 95, 138, 0.35);
+  --gold-fill: #6B5F8A;
+  --on-accent: #FFFFFF;
+  --violet: #3E7A74;
+  --violet-deep: #2F5F5A;
+  --danger: #B91C1C;
+  --danger-bg: rgba(185, 28, 28, 0.08);
+  --clear: #17663F;
+  --clear-bg: rgba(30, 122, 76, 0.10);
+  --pill: #3E7A74;
+  --pill-ink: #FFFFFF;
+  --pill-soft: #FDF9F1;
+  --hair: rgba(62, 122, 116, 0.35);
+  --hair-soft: rgba(62, 122, 116, 0.18);
+  --tint: rgba(62, 122, 116, 0.10);
+  --field: rgba(255, 255, 255, 0.75);
+  --scrim: rgba(253, 248, 240, 0.97);
+}
+html[data-theme="mist-lavender"] {
+  color-scheme: light;
+  --night: #F2F0F5;
+  --night-2: #E9E6EF;
+  --panel: #FAF8FC;
+  --ivory: #1E1A24;
+  --ivory-dim: #48444F;
+  --ivory-faint: #686472;
+  --gold: #6B5F8A;
+  --gold-deep: #554C70;
+  --gold-hair: rgba(107, 95, 138, 0.35);
+  --gold-fill: #6B5F8A;
+  --on-accent: #FFFFFF;
+  --violet: #6B5F8A;
+  --violet-deep: #554C70;
+  --danger: #B91C1C;
+  --danger-bg: rgba(185, 28, 28, 0.08);
+  --clear: #17663F;
+  --clear-bg: rgba(30, 122, 76, 0.10);
+  --pill: #6B5F8A;
+  --pill-ink: #FFFFFF;
+  --pill-soft: #F7F5FA;
+  --hair: rgba(107, 95, 138, 0.35);
+  --hair-soft: rgba(107, 95, 138, 0.18);
+  --tint: rgba(107, 95, 138, 0.10);
+  --field: rgba(255, 255, 255, 0.75);
+  --scrim: rgba(242, 240, 245, 0.97);
+}
+html[data-theme] body { background: var(--night); }
+html[data-theme] .emblem::before, html[data-theme] .eye::before { background: radial-gradient(circle, var(--tint), transparent 72%); }
+html[data-theme] ::selection { background: var(--gold-fill); color: var(--on-accent); }
+html[data-theme] #lockOverlay { background: var(--scrim); }
+
+/* ONBOARDING: first-launch theme picker, name, language. Overlay covers the
+   app until onboarding is done; theme + name stay on this device only. */
+#onboardOverlay { position: fixed; inset: 0; z-index: 200; background: var(--night); overflow-y: auto; padding: 28px 20px 48px; }
+.ob-wrap { max-width: 480px; margin: 0 auto; }
+.ob-step h2 { font-family: var(--serif); font-size: 1.7rem; line-height: 1.3; text-align: center; margin: 18px 0 8px; }
+html[lang="ar"] .ob-step h2 { font-family: var(--ar); }
+.ob-sub { text-align: center; color: var(--ivory-dim); margin: 8px 0 22px; font-size: 1.02rem; }
+.ob-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ob-tile { display: block; text-align: left; padding: 0; margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--hair); background: var(--panel); cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
+.ob-tile[aria-pressed="true"] { border: 2px solid var(--gold); box-shadow: 0 0 0 3px var(--tint), 0 4px 14px rgba(0, 0, 0, 0.10); }
+.ob-tile b { display: block; padding: 10px 12px 12px; font-size: 1rem; font-weight: 500; color: var(--ivory); }
+.ob-sw { display: block; height: 88px; padding: 12px; }
+.ob-sw-h { display: block; height: 8px; width: 55%; border-radius: 99px; }
+.ob-sw-l { display: block; height: 7px; width: 85%; border-radius: 99px; margin-top: 8px; }
+.ob-sw-l.s { width: 60%; }
+.ob-sw-b { display: block; height: 16px; width: 34%; border-radius: 99px; margin-top: 10px; }
+.ob-actions { display: flex; gap: 10px; justify-content: center; margin-top: 24px; }
+.ob-actions button { margin: 0; }
+button.ob-primary { background: var(--gold-fill); color: var(--on-accent); border-color: transparent; font-weight: 500; }
+#obNameInput { text-align: center; font-size: 1.2rem; padding: 12px; }
+.ob-lang { margin: 10px 0; }
+.ob-lang button.on { background: var(--gold-fill); border-color: var(--gold-fill); color: var(--on-accent); }
+
+  * { box-sizing: border-box; }
+  ::selection { background: rgba(107, 95, 138, 0.35); color: #fff; }
+body{margin:0;background:radial-gradient(1100px 700px at 50% -10%, rgba(91, 61, 240, 0.16), transparent 60%),radial-gradient(900px 600px at 85% 38%, rgba(107, 95, 138, 0.08), transparent 55%),var(--night);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:var(--ar),var(--sans)}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 40px}
+.eye{position:relative;width:min(220px,56vw);margin:0 auto}
+.eye::before{content:"";position:absolute;inset:6% 10%;border-radius:50%;background:radial-gradient(circle,rgba(122,92,255,.4),rgba(91,61,240,.12) 55%,transparent 72%);filter:blur(18px);animation:breathe 5.5s ease-in-out infinite}
+.eye img{position:relative;width:100%;height:auto;display:block;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 71%);mask-image:radial-gradient(circle,#000 62%,transparent 71%);animation:slowturn 90s linear infinite}
+@keyframes breathe{0%,100%{opacity:.65;transform:scale(.97)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes slowturn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+h1{font-family:var(--caps);font-weight:400;font-size:clamp(46px,10vw,72px);letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;line-height:1;text-align:center;color:var(--ivory);margin:16px 0 0}
+.ar-name{font-family:var(--ar);text-align:center;color:var(--gold);font-size:28px;margin:10px 0 18px}
+.langs{text-align:center;margin:14px 0 22px}
+.langs button{font-family:var(--sans);background:transparent;border:1px solid var(--hair);color:var(--ivory-dim);border-radius:999px;padding:10px 20px;margin:3px;cursor:pointer;font-size:16px;letter-spacing:.04em}
+.langs button:hover{border-color:var(--gold);color:var(--ivory)}
+.langs button.on{background:var(--gold-fill);border-color:var(--gold-fill);color:var(--on-accent);font-weight:500}
+.tag{text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(26px,5vw,36px);line-height:1.25;margin:10px auto 6px;max-width:22ch}
+.sub{text-align:center;color:var(--ivory-dim);margin:10px 0}
+.yours{text-align:center;font-family:var(--serif);font-size:22px;color:var(--gold);margin:0 0 24px}
+html[lang="ar"] .tag,html[lang="ar"] .yours{font-family:var(--ar);font-style:normal}
+.card{background:linear-gradient(165deg,var(--panel),var(--night-2));border:1px solid var(--hair);border-radius:18px;padding:20px;margin:14px 0}
+.card h2{margin:0 0 6px;color:var(--gold);font-family:var(--serif);font-weight:500;font-size:clamp(1.25rem,5.2vw,1.6rem);line-height:1.35;overflow-wrap:anywhere;word-break:normal}
+html[lang="ar"] .card h2{font-family:var(--ar);font-weight:400}
+.card p{margin:0 0 12px;color:var(--ivory-dim)}
+a.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:9px 22px;text-decoration:none;letter-spacing:.04em}
+a.btn:hover{background:var(--gold);color:#0a0a08}
+span.btn.soon{display:inline-block;border:1px solid var(--hair);color:var(--ivory-faint);border-radius:999px;padding:9px 22px;letter-spacing:.04em;cursor:default;pointer-events:none;opacity:.72;user-select:none}
+h2.sec{font-family:var(--caps);font-weight:400;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin:40px 0 12px}
+html[lang="ar"] h2.sec{font-family:var(--ar);font-size:19px;letter-spacing:0}
+.note{color:var(--ivory-faint);line-height:1.6}
+.credit{text-align:center;margin-top:40px;font-family:var(--serif);font-style:italic;font-size:22px}
+.credit .sign{white-space:nowrap;font-style:normal}
+.licfoot{text-align:center;font-size:13px;color:var(--ivory-faint);margin-top:12px}
+@media (prefers-reduced-motion: reduce){.eye img,.eye::before{animation:none}}
+
+/* Home navigation: «الغالي» first, then more in Satar. Light
+   purple for the new parts only; the rest of the landing keeps its
+   lilac-on-dark look. */
+#homeNav { margin: 26px 0 10px; }
+#landGreet { font-family: var(--serif); font-style: italic; font-size: clamp(26px,5vw,34px); line-height: 1.3; text-align: center; margin: 8px auto 14px; max-width: 24ch; }
+#homeNav h2.sec { margin: 26px 0 12px; }
+a.nav-pill { display: block; background: var(--pill); color: var(--pill-ink); border-radius: 999px; padding: 18px 22px; margin: 10px 0; text-decoration: none; }
+a.nav-pill b { display: block; font-size: 1.15rem; }
+a.nav-pill span { display: block; font-size: 0.92rem; opacity: 0.85; margin-top: 2px; }
+  .feat-card { padding: 20px 22px; border-radius: 20px; margin: 14px 0; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); }
+  .feat-card .feat-ic { display: block; font-size: 1.9rem; line-height: 1.25; }
+  .feat-card b { font-size: 1.25rem; }
+  .feat-card span { font-size: 0.98rem; }
+#askBar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; }
+#askBar a { display: flex; justify-content: space-between; align-items: center; width: 100%; background: var(--panel); color: var(--ivory); border: 1px solid var(--gold); border-radius: 999px; padding: 13px 18px; font-size: 1.05rem; text-decoration: none; box-sizing: border-box; }
+body { padding-bottom: 96px; }
+</style>
+</head>
+<body>
+
+<!-- ONBOARD-START: first-launch onboarding — theme, name, language. Theme + name stay on this device only. -->
+<div id="onboardOverlay" style="display:none">
+  <div class="ob-wrap">
+    <div class="ob-step" id="obStepTheme">
+      <h2 data-i="obThemeTitle">Choose your look</h2>
+      <p class="ob-sub" data-i="obThemeSub">Pick a style for Satar. You can change it later in Settings.</p>
+      <div class="ob-tiles">
+      <button type="button" class="ob-tile" data-theme-pick="ivory-gold" aria-pressed="false"><span class="ob-sw" style="background:#F5F1E6"><span class="ob-sw-h" style="background:#6B5F8A"></span><span class="ob-sw-l" style="background:#1C1A16"></span><span class="ob-sw-l s" style="background:#1C1A16"></span><span class="ob-sw-b" style="background:#6B5F8A"></span></span><b data-i="obThemeIvory">Ivory &amp; Lilac</b></button>
+      <button type="button" class="ob-tile" data-theme-pick="pearl-sage" aria-pressed="false"><span class="ob-sw" style="background:#F0EFEA"><span class="ob-sw-h" style="background:#6B7F5E"></span><span class="ob-sw-l" style="background:#1C1E1A"></span><span class="ob-sw-l s" style="background:#1C1E1A"></span><span class="ob-sw-b" style="background:#6B7F5E"></span></span><b data-i="obThemePearl">Pearl &amp; Sage</b></button>
+      <button type="button" class="ob-tile" data-theme-pick="sand-rose" aria-pressed="false"><span class="ob-sw" style="background:#F5EDE3"><span class="ob-sw-h" style="background:#A86B6B"></span><span class="ob-sw-l" style="background:#1E1A18"></span><span class="ob-sw-l s" style="background:#1E1A18"></span><span class="ob-sw-b" style="background:#A86B6B"></span></span><b data-i="obThemeSand">Sand &amp; Rose</b></button>
+      <button type="button" class="ob-tile" data-theme-pick="sky-silver" aria-pressed="false"><span class="ob-sw" style="background:#EDF2F5"><span class="ob-sw-h" style="background:#5A7A96"></span><span class="ob-sw-l" style="background:#1A1E22"></span><span class="ob-sw-l s" style="background:#1A1E22"></span><span class="ob-sw-b" style="background:#5A7A96"></span></span><b data-i="obThemeSky">Sky &amp; Silver</b></button>
+      <button type="button" class="ob-tile" data-theme-pick="cream-teal" aria-pressed="false"><span class="ob-sw" style="background:#FDF8F0"><span class="ob-sw-h" style="background:#3E7A74"></span><span class="ob-sw-l" style="background:#1A1E1C"></span><span class="ob-sw-l s" style="background:#1A1E1C"></span><span class="ob-sw-b" style="background:#3E7A74"></span></span><b data-i="obThemeCream">Cream &amp; Teal</b></button>
+      <button type="button" class="ob-tile" data-theme-pick="mist-lavender" aria-pressed="false"><span class="ob-sw" style="background:#F2F0F5"><span class="ob-sw-h" style="background:#6B5F8A"></span><span class="ob-sw-l" style="background:#1E1A24"></span><span class="ob-sw-l s" style="background:#1E1A24"></span><span class="ob-sw-b" style="background:#6B5F8A"></span></span><b data-i="obThemeMist">Mist &amp; Lavender-grey</b></button>
+      </div>
+      <div class="ob-actions"><button type="button" id="obThemeNext" class="ob-primary" data-i="obContinue">Continue</button></div>
+    </div>
+    <div class="ob-step" id="obStepName" style="display:none">
+      <h2 data-i="obNameQ">What should we call you?</h2>
+      <p class="ob-sub" data-i="obNameSub">Your name appears in your greeting. It stays on this phone only.</p>
+      <input type="text" id="obNameInput" placeholder="Your name" maxlength="40" autocomplete="off" autocapitalize="words">
+      <div class="ob-actions"><button type="button" id="obNameSkip" data-i="obSkip">Skip</button><button type="button" id="obNameNext" class="ob-primary" data-i="obContinue">Continue</button></div>
+    </div>
+    <div class="ob-step" id="obStepLang" style="display:none">
+      <h2 data-i="obLangTitle">Choose your language</h2>
+      <p class="ob-sub" data-i="obLangSub">You can change it any time.</p>
+      <div class="langs ob-lang" id="obLangBar"></div>
+      <div class="ob-actions"><button type="button" id="obStartBtn" class="ob-primary" data-i="obStart">Start</button></div>
+    </div>
+    <div class="ob-actions" id="obDoneWrap" style="display:none"><button type="button" id="obDoneBtn" class="ob-primary" data-i="obDone">Done</button></div>
+  </div>
+</div>
+<!-- ONBOARD-END -->
+<div class="wrap">
+<div class="eye"><img src="data:image/webp;base64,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" alt="" width="256" height="256"></div>
+<h1>Satar</h1>
+<div class="ar-name">ستار</div>
+<div class="langs">
+<button data-lang="ru">Русский</button>
+<button data-lang="ar" class="on">العربية</button>
+<button data-lang="en">English</button>
+<button data-lang="zh">中文</button>
+<button data-lang="ja">日本語</button>
+<button data-lang="ko">한국어</button>
+<button data-lang="de">Deutsch</button>
+<button data-lang="hi">हिन्दी</button>
+<button data-lang="id">Bahasa Indonesia</button>
+<button data-lang="th">ไทย</button>
+<button data-lang="ms">Bahasa Melayu</button>
+<button data-lang="fil">Filipino</button>
+<button data-lang="es">Español (ES)</button>
+<button data-lang="pt-PT">Português (PT)</button>
+<button data-lang="pt-BR">Português (BR)</button>
+<button data-lang="es-MX">Español (MX)</button>
+</div>
+<p class="tag" data-i="tag">Check a forward before you trust it.</p>
+<p class="sub" data-i="sub">Made for your phone. Some features use the internet.</p>
+<p class="yours" data-i="yours">It's yours, for you — for the people. Elghaly LLC</p>
+<div id="homeNav">
+<p id="landGreet"></p>
+<h2 class="sec" data-i="servantTitle">الغالي</h2>
+<a class="nav-pill" href="v3/index.html#checkSection"><b data-i="pillCheck">Check a message</b><span data-i="pillCheckD">Paste a forward, get a plain answer.</span></a>
+<a class="nav-pill" href="v3/index.html#checkSection"><b data-i="pillExplain">Explain it</b><span data-i="pillExplainD">Hear why, in plain words.</span></a>
+<a class="nav-pill" href="v3/index.html#voiceSection"><b data-i="pillRead">Read it aloud</b><span data-i="pillReadD">Hear the verdict, out loud.</span></a>
+<a class="nav-pill" href="v3/index.html#checkSection"><b data-i="pillNext">Next steps</b><span data-i="pillNextD">What to do after the verdict.</span></a>
+<a class="nav-pill" href="v3/index.html#checkSection"><b data-i="pillReport">Draft a report</b><span data-i="pillReportD">A plain report from the verdict.</span></a>
+<h2 class="sec" data-i="moreSatarTitle">More in Satar</h2>
+<a class="nav-pill" href="v3/index.html#msgSection"><b data-i="pillMsg">Messages</b><span data-i="pillMsgD">Chats that stay on this phone.</span></a>
+<a class="nav-pill" href="v3/index.html#voiceSection"><b data-i="pillSound">Sound</b><span data-i="pillSoundD">Volume for the voice and the radio.</span></a>
+<a class="nav-pill" href="v3/index.html#hoursSection"><b data-i="pillPrayer">Prayer times</b><span data-i="pillPrayerD">Today's times, on this phone.</span></a>
+<a class="nav-pill" href="v3/index.html#radioSection"><b data-i="pillRadio">Radio</b><span data-i="pillRadioD">Sunday Morning and live channels.</span></a>
+<a class="nav-pill" href="v3/index.html#nbSection"><b data-i="pillWallet">Cash notebook</b><span data-i="pillWalletD">Small cash notes, on this phone.</span></a>
+<a class="nav-pill" href="v3/index.html#mirrorBtn"><b data-i="pillMirror">Mirror</b><span data-i="pillMirrorD">See yourself. Nothing is saved.</span></a>
+<a class="nav-pill" href="v3/index.html#qrSection"><b data-i="pillQr">QR check</b><span data-i="pillQrD">Check a code before you open it.</span></a>
+</div>
+<h2 class="sec" data-i="choose">Choose your edition</h2>
+<div class="card">
+<h2 data-i="ed_plain">No-prayer edition</h2>
+<p data-i="ed_plain_d">No prayer content.</p>
+<a class="btn" href="v3/plain.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_christian">Christian edition</h2>
+<p data-i="ed_christian_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_islamic">Islamic edition</h2>
+<p data-i="ed_islamic_d">Prayer times + Adhan.</p>
+<a class="btn" href="v3/index.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_chinese">Chinese edition</h2>
+<p data-i="ed_chinese_d">Chinese prayer times — coming later.</p>
+<span class="btn soon" data-i="soon" aria-disabled="true">Coming soon</span>
+</div>
+<div class="card">
+<h2 data-i="ed_ru_christian">Christian edition · Русский</h2>
+<p data-i="ed_ru_christian_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian-ru.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_ru_islamic">Islamic edition · Русский</h2>
+<p data-i="ed_ru_islamic_d">Prayer times, announced by voice.</p>
+<a class="btn" href="v3/islamic-ru.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_japanese">No-prayer edition · 日本語</h2>
+<p data-i="ed_japanese_d">No prayer content.</p>
+<a class="btn" href="v3/plain-ja.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_korean">No-prayer edition · 한국어</h2>
+<p data-i="ed_korean_d">No prayer content.</p>
+<a class="btn" href="v3/plain-ko.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_german">No-prayer edition · Deutsch</h2>
+<p data-i="ed_german_d">No prayer content.</p>
+<a class="btn" href="v3/plain-de.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_hindu">Hindu edition · हिन्दी</h2>
+<p data-i="ed_hindu_d">Prayer times.</p>
+<a class="btn" href="v3/hindu-hi.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_christian_hi">Christian edition · हिन्दी</h2>
+<p data-i="ed_christian_hi_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian-hi.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_sikh">Sikh edition · हिन्दी</h2>
+<p data-i="ed_sikh_d">Prayer times.</p>
+<a class="btn" href="v3/sikh-hi.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_islamic_id">Islamic edition · Bahasa Indonesia</h2>
+<p data-i="ed_islamic_id_d">Prayer times, announced by voice.</p>
+<a class="btn" href="v3/islamic-id.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_buddhist">Buddhist edition · ไทย</h2>
+<p data-i="ed_buddhist_d">4 daily prayer times.</p>
+<a class="btn" href="v3/buddhist-th.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_islamic_ms">Islamic edition · Bahasa Melayu</h2>
+<p data-i="ed_islamic_ms_d">Prayer times, announced by voice.</p>
+<a class="btn" href="v3/islamic-ms.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_islamic_ur">Islamic edition · اردو</h2>
+<p data-i="ed_islamic_ur_d">Prayer times + Adhan.</p>
+<a class="btn" href="v3/islamic-ur.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_christian_fil">Christian edition · Filipino</h2>
+<p data-i="ed_christian_fil_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian-fil.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_islamic_fil">Islamic edition · Filipino</h2>
+<p data-i="ed_islamic_fil_d">Prayer times, announced by voice.</p>
+<a class="btn" href="v3/islamic-fil.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_christian_es">Christian edition · Español</h2>
+<p data-i="ed_christian_es_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian-es.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_christian_pt_pt">Christian edition · Português</h2>
+<p data-i="ed_christian_pt_pt_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian-pt-pt.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_christian_pt_br">Christian edition · Português</h2>
+<p data-i="ed_christian_pt_br_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian-pt-br.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_christian_es_mx">Christian edition · Español</h2>
+<p data-i="ed_christian_es_mx_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian-es-mx.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_christian_am">Christian edition · አማርኛ</h2>
+<p data-i="ed_christian_am_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian-am.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_christian_fr">Christian edition · Français</h2>
+<p data-i="ed_christian_fr_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian-fr.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_christian_ng">Christian edition · Hausa · Yorùbá · Igbo</h2>
+<p data-i="ed_christian_ng_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian-ng.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_christian_ss">Christian edition · Arabi Juba</h2>
+<p data-i="ed_christian_ss_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian-ss.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_christian_za">Christian edition · isiZulu · Afrikaans</h2>
+<p data-i="ed_christian_za_d">4 daily prayers: morning, third, sunset, sleep.</p>
+<a class="btn" href="v3/christian-za.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_islamic_am">Islamic edition · አማርኛ</h2>
+<p data-i="ed_islamic_am_d">Prayer times, announced by voice.</p>
+<a class="btn" href="v3/islamic-am.html" data-i="open">Open</a>
+</div>
+<div class="card">
+<h2 data-i="ed_islamic_ng_ha">Islamic edition · Hausa · Yorùbá · Igbo</h2>
+<p data-i="ed_islamic_ng_ha_d">Prayer times, announced by voice.</p>
+<a class="btn" href="v3/islamic-ng-ha.html" data-i="open">Open</a>
+</div>
+<div class="credit">Made by Wyndham Heaven and Muse <span class="sign">3️⃣💡5️⃣</span></div>
+<div class="licfoot">
+<div data-i="lic">© 2026 Wyndham Heaven (elghaly). All rights reserved.</div>
+<div class="credit"><a href="privacy.html" style="color:inherit">Privacy · الخصوصية</a></div>
+<div data-i="warn">No copying, reuse or sale without written permission. Authorship and dates are recorded in this project’s public history on GitHub.</div>
+</div>
+</div>
+<div id="askBar"><a href="v3/index.html#checkSection"><span data-i="askBar">الغالي</span><span aria-hidden="true">&#127908;</span></a></div>
+<script>
+/* ONBOARDING (landing): theme picker, name, language. Theme + name stay on
+   this device only (localStorage); nothing is sent anywhere. Runs at the top
+   of the single inline script so the saved theme applies before the page
+   is used; the overlay text is filled by setLang below. */
+var THEMES = { 'ivory-gold': 1, 'pearl-sage': 1, 'sand-rose': 1, 'sky-silver': 1, 'cream-teal': 1, 'mist-lavender': 1 };
+var THEME_STORE = 'satar-theme';
+var NAME_STORE = 'satar-name';
+var ONBOARD_STORE = 'satar-onboarded';
+var THEME_BASE = { 'ivory-gold': '#F5F1E6', 'pearl-sage': '#F0EFEA', 'sand-rose': '#F5EDE3', 'sky-silver': '#EDF2F5', 'cream-teal': '#FDF8F0', 'mist-lavender': '#F2F0F5' };
+var obMode = 'flow';
+function satarTheme() { try { var t = localStorage.getItem(THEME_STORE); return (t && THEMES[t]) ? t : ''; } catch (e) { return ''; } }
+function applyTheme(id) {
+  if (!id || !THEMES[id]) return;
+  document.documentElement.setAttribute('data-theme', id);
+  try { localStorage.setItem(THEME_STORE, id); } catch (e) {}
+  var mc = document.querySelector('meta[name="theme-color"]');
+  if (mc) mc.setAttribute('content', THEME_BASE[id]);
+  var tiles = document.querySelectorAll('[data-theme-pick]');
+  for (var i = 0; i < tiles.length; i++) tiles[i].setAttribute('aria-pressed', tiles[i].getAttribute('data-theme-pick') === id ? 'true' : 'false');
+}
+function satarName() { try { var n = localStorage.getItem(NAME_STORE); return n ? String(n).trim() : ''; } catch (e) { return ''; } }
+function saveName(n) { try { var v = String(n || '').trim().slice(0, 40); if (v) localStorage.setItem(NAME_STORE, v); else localStorage.removeItem(NAME_STORE); } catch (e) {} }
+function greetWithName(gt) { var nm = satarName(); var s = String(gt); if (!nm) return s.replace(/,\s*\{name\}/g, '').replace(/،\s*\{name\}/g, '').replace(/\s+يا\s*\{name\}/g, '').replace(/\{name\}/g, ''); var disp = nm.charAt(0).toUpperCase() + nm.slice(1); return s.replace(/\{name\}/g, disp); }
+function obEl(id) { return document.getElementById(id); }
+function obGo(step) {
+  ['obStepTheme', 'obStepName', 'obStepLang'].forEach(function (id) { var s = obEl(id); if (s) s.style.display = (id === step) ? '' : 'none'; });
+  var dw = obEl('obDoneWrap');
+  if (dw) dw.style.display = (obMode === 'settings' && step === 'obStepTheme') ? '' : 'none';
+  var tn = obEl('obThemeNext');
+  if (tn) tn.style.display = (obMode === 'settings' && step === 'obStepTheme') ? 'none' : '';
+  var sk = obEl('obNameSkip');
+  if (sk) sk.style.display = (obMode === 'settings') ? 'none' : '';
+}
+function obShow(step) { var ov = obEl('onboardOverlay'); if (!ov) return; ov.style.display = 'block'; obGo(step); }
+function obClose() { var ov = obEl('onboardOverlay'); if (ov) ov.style.display = 'none'; }
+function obFinish() { try { localStorage.setItem(ONBOARD_STORE, '1'); } catch (e) {} obClose(); setGreet(); }
+function obOpen(step, mode) { obMode = mode || 'flow'; if (step === 'obStepName') { var inp = obEl('obNameInput'); if (inp) inp.value = satarName(); } obShow(step); }
+function obSyncLang(l) {
+  var d = (typeof I18N !== 'undefined') ? (I18N[l] || I18N.en) : null;
+  var inp = obEl('obNameInput');
+  if (inp && d && d.obNamePh) inp.placeholder = d.obNamePh;
+  var obb = document.querySelectorAll('#obLangBar button');
+  for (var k = 0; k < obb.length; k++) obb[k].className = (obb[k].getAttribute('data-lang') === l) ? 'on' : '';
+}
+function obBuildLang() {
+  var bar = obEl('obLangBar'); if (!bar) return;
+  var src = document.querySelector('.langs:not(.ob-lang)');
+  if (!src) return;
+  bar.textContent = '';
+  var btns = src.querySelectorAll('button[data-lang]');
+  for (var i = 0; i < btns.length; i++) {
+    (function (b) {
+      var nb = document.createElement('button');
+      nb.type = 'button';
+      nb.setAttribute('data-lang', b.getAttribute('data-lang'));
+      nb.textContent = b.textContent;
+      nb.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+      bar.appendChild(nb);
+    })(btns[i]);
+  }
+}
+function obWire() {
+  var tiles = document.querySelectorAll('[data-theme-pick]');
+  for (var i = 0; i < tiles.length; i++) {
+    tiles[i].addEventListener('click', function () { applyTheme(this.getAttribute('data-theme-pick')); });
+  }
+  var tn = obEl('obThemeNext');
+  if (tn) tn.addEventListener('click', function () { if (obMode === 'settings') obClose(); else obGo('obStepName'); });
+  var nn = obEl('obNameNext');
+  if (nn) nn.addEventListener('click', function () { saveName(obEl('obNameInput') ? obEl('obNameInput').value : ''); if (obMode === 'settings') { obClose(); setGreet(); } else obGo('obStepLang'); });
+  var sk = obEl('obNameSkip');
+  if (sk) sk.addEventListener('click', function () { obGo('obStepLang'); });
+  var st = obEl('obStartBtn');
+  if (st) st.addEventListener('click', function () { obFinish(); });
+  var dn = obEl('obDoneBtn');
+  if (dn) dn.addEventListener('click', function () { obClose(); });
+  obBuildLang();
+}
+(function obInit() {
+  var th = satarTheme();
+  applyTheme(th || 'ivory-gold');
+  obWire();
+  var done = false;
+  try { done = !!localStorage.getItem(ONBOARD_STORE); } catch (e) {}
+  if (!done) obShow('obStepTheme');
+})();
+
+var I18N={
+en:{tag:"Check a forward before you trust it.",sub:"Made for your phone. Some features use the internet.",yours:"It's yours, for you — for the people. Elghaly LLC",choose:"Choose your edition",ed_plain:"No-prayer edition",ed_plain_d:"No prayer content.",ed_christian:"Christian edition",ed_christian_d:"4 daily prayers: morning, third, sunset, sleep.",ed_islamic:"Islamic edition",ed_islamic_d:"Prayer times + Adhan.",ed_chinese:"Chinese edition · 中文版",ed_chinese_d:"Chinese prayer times — coming later.",open:"Open",soon:"Coming soon",lic:"© 2026 Wyndham Heaven (elghaly). All rights reserved.",warn:"No copying, reuse or sale without written permission. Authorship and dates are recorded in this project’s public history on GitHub.",ed_ru_christian:"Christian edition · Русский",ed_ru_christian_d:"4 daily prayers: morning, third, sunset, sleep.",ed_ru_islamic:"Islamic edition · Русский",ed_ru_islamic_d:"Prayer times, announced by voice.",ed_japanese:"No-prayer edition · 日本語",ed_japanese_d:"No prayer content.",ed_korean:"No-prayer edition · 한국어",ed_korean_d:"No prayer content.",ed_german:"No-prayer edition · Deutsch",ed_german_d:"No prayer content.",ed_hindu:"Hindu edition · हिन्दी",ed_hindu_d:"Prayer times.",ed_christian_hi:"Christian edition · हिन्दी",ed_christian_hi_d:"4 daily prayers: morning, third, sunset, sleep.",ed_sikh:"Sikh edition · हिन्दी",ed_sikh_d:"Prayer times.",ed_islamic_id:"Islamic edition · Bahasa Indonesia",ed_islamic_id_d:"Prayer times, announced by voice.",ed_buddhist:"Buddhist edition · ไทย",ed_buddhist_d:"4 daily prayer times.",ed_islamic_ms:"Islamic edition · Bahasa Melayu",ed_islamic_ms_d:"Prayer times, announced by voice.",ed_christian_fil:"Christian edition · Filipino",ed_christian_fil_d:"4 daily prayers: morning, third, sunset, sleep.",ed_islamic_fil:"Islamic edition · Filipino",ed_islamic_fil_d:"Prayer times, announced by voice.",ed_christian_es:"Christian edition · Español",ed_christian_es_d:"4 daily prayers: morning, third, sunset, sleep.",ed_christian_pt_pt:"Christian edition · Português",ed_christian_pt_pt_d:"4 daily prayers: morning, third, sunset, sleep.",ed_christian_pt_br:"Christian edition · Português",ed_christian_pt_br_d:"4 daily prayers: morning, third, sunset, sleep.",ed_christian_es_mx:"Christian edition · Español",ed_christian_es_mx_d:"4 daily prayers: morning, third, sunset, sleep.",ed_christian_am:"Christian edition · አማርኛ",ed_christian_am_d:"4 daily prayers: morning, third, sunset, sleep.",ed_christian_fr:"Christian edition · Français",ed_christian_fr_d:"4 daily prayers: morning, third, sunset, sleep.",ed_christian_ng:"Christian edition · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"4 daily prayers: morning, third, sunset, sleep.",ed_christian_ss:"Christian edition · Arabi Juba",ed_christian_ss_d:"4 daily prayers: morning, third, sunset, sleep.",ed_christian_za:"Christian edition · isiZulu · Afrikaans",ed_christian_za_d:"4 daily prayers: morning, third, sunset, sleep.",ed_islamic_am:"Islamic edition · አማርኛ",ed_islamic_am_d:"Prayer times, announced by voice.",ed_islamic_ng_ha:"Islamic edition · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"Prayer times, announced by voice.",greetMorning:"Have a nice day, {name}!",greetAfternoon:"Have a nice day, {name}!",greetEvening:"Good evening, {name}!",servantTitle:"الغالي",pillCheck:"🔍 Check a message",pillCheckD:"Paste a forward, get a plain answer.",pillExplain:"💬 Explain it",pillExplainD:"Hear why, in plain words.",pillRead:"🔊 Read it aloud",pillReadD:"Hear the verdict, out loud.",pillNext:"➡️ Next steps",pillNextD:"What to do after the verdict.",pillReport:"📄 Draft a report",pillReportD:"A plain report from the verdict.",moreSatarTitle:"More in Satar",pillMsg:"Messages",pillMsgD:"Chats that stay on this phone.",pillSound:"Sound",pillSoundD:"Volume for the voice and the radio.",pillPrayer:"Prayer times",pillPrayerD:"Today's times, on this phone.",pillRadio:"Radio",pillRadioD:"Sunday Morning and live channels.",pillWallet:"Cash notebook",pillWalletD:"Small cash notes, on this phone.",pillMirror:"Mirror",pillMirrorD:"See yourself. Nothing is saved.",pillQr:"QR check",pillQrD:"Check a code before you open it.",askBar:"الغالي",obThemeTitle:"Choose your look",obThemeSub:"Pick a style for Satar. You can change it later in Settings.",obNameQ:"What should we call you?",obNameSub:"Your name appears in your greeting. It stays on this phone only.",obNamePh:"Your name",obContinue:"Continue",obSkip:"Skip",obLangTitle:"Choose your language",obLangSub:"You can change it any time.",obStart:"Start",obDone:"Done",moreSettings:"Settings",setTheme:"Theme",setThemeD:"Change the look of Satar.",setName:"Your name",setNameD:"The name in your greeting.",obThemeIvory:"Ivory & Lilac",obThemePearl:"Pearl & Sage",obThemeSand:"Sand & Rose",obThemeSky:"Sky & Silver",obThemeCream:"Cream & Teal",obThemeMist:"Mist & Lavender-grey"},
+ru:{tag:"Проверьте пересланное сообщение, прежде чем доверять ему.",sub:"Сделано для вашего телефона. Некоторые функции используют интернет.",yours:"Это ваше, для вас — для людей. Elghaly LLC",choose:"Выберите версию",ed_plain:"Версия без молитв",ed_plain_d:"Без молитвенного содержания.",ed_christian:"Христианская версия",ed_christian_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_islamic:"Исламская версия",ed_islamic_d:"Время молитв + азан.",ed_chinese:"Китайская версия · 中文版",ed_chinese_d:"Китайские молитвенные времена — позже.",open:"Открыть",soon:"Скоро",lic:"© 2026 Wyndham Heaven (elghaly). Все права защищены.",warn:"Копирование, повторное использование и продажа без письменного разрешения запрещены. Авторство и даты записаны в открытой истории этого проекта на GitHub.",ed_ru_christian:"Христианская версия · Русский",ed_ru_christian_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_ru_islamic:"Исламская версия · Русский",ed_ru_islamic_d:"Время молитв с голосовым оповещением.",ed_japanese:"Версия без молитв · 日本語",ed_japanese_d:"Без молитвенного содержания.",ed_korean:"Версия без молитв · 한국어",ed_korean_d:"Без молитвенного содержания.",ed_german:"Версия без молитв · Deutsch",ed_german_d:"Без молитвенного содержания.",ed_hindu:"Индуистская версия · हिन्दी",ed_hindu_d:"Время молитв.",ed_christian_hi:"Христианская версия · हिन्दी",ed_christian_hi_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_sikh:"Сикхская версия · हिन्दी",ed_sikh_d:"Время молитв.",ed_islamic_id:"Исламская версия · Bahasa Indonesia",ed_islamic_id_d:"Время молитв с голосовым оповещением.",ed_buddhist:"Буддийская версия · ไทย",ed_buddhist_d:"4 времени молитвы в день.",ed_islamic_ms:"Исламская версия · Bahasa Melayu",ed_islamic_ms_d:"Время молитв с голосовым оповещением.",ed_christian_fil:"Христианская версия · Filipino",ed_christian_fil_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_islamic_fil:"Исламская версия · Filipino",ed_islamic_fil_d:"Время молитв с голосовым оповещением.",ed_christian_es:"Христианская версия · Español",ed_christian_es_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_christian_pt_pt:"Христианская версия · Português",ed_christian_pt_pt_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_christian_pt_br:"Христианская версия · Português",ed_christian_pt_br_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_christian_es_mx:"Христианская версия · Español",ed_christian_es_mx_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_christian_am:"Христианская версия · አማርኛ",ed_christian_am_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_christian_fr:"Христианская версия · Français",ed_christian_fr_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_christian_ng:"Христианская версия · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_christian_ss:"Христианская версия · Arabi Juba",ed_christian_ss_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_christian_za:"Христианская версия · isiZulu · Afrikaans",ed_christian_za_d:"4 ежедневные молитвы: утреня, третий час, вечерня, повечерие.",ed_islamic_am:"Исламская версия · አማርኛ",ed_islamic_am_d:"Время молитв с голосовым оповещением.",ed_islamic_ng_ha:"Исламская версия · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"Время молитв с голосовым оповещением.",obThemeTitle:"Выберите оформление",obThemeSub:"Выберите стиль для Satar. Позже его можно изменить в настройках.",obNameQ:"Как к вам обращаться?",obNameSub:"Ваше имя появится в приветствии. Оно хранится только на этом телефоне.",obNamePh:"Ваше имя",obContinue:"Продолжить",obSkip:"Пропустить",obLangTitle:"Выберите язык",obLangSub:"Язык можно изменить в любое время.",obStart:"Начать",obDone:"Готово",moreSettings:"Настройки",setTheme:"Оформление",setThemeD:"Изменить оформление Satar.",setName:"Ваше имя",setNameD:"Имя в вашем приветствии."},
+ar:{tag:"تحقق من الرسالة المُعاد توجيهها قبل أن تثق بها.",sub:"مصمَّم لهاتفك. بعض الميزات تستخدم الإنترنت.",yours:"إنه لكم، من أجلكم — للناس. Elghaly LLC",choose:"اختر نسختك",ed_plain:"النسخة بدون صلاة",ed_plain_d:"بدون أوقات صلاة أو أذان.",ed_christian:"النسخة المسيحية",ed_christian_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_islamic:"النسخة الإسلامية",ed_islamic_d:"مواقيت الصلاة + الأذان.",ed_chinese:"النسخة الصينية · 中文版",ed_chinese_d:"مواقيت صلاة صينية — لاحقًا.",open:"فتح",soon:"قريبا",lic:"© 2026 Wyndham Heaven (elghaly). جميع الحقوق محفوظة.",warn:"يُمنع النسخ أو إعادة الاستخدام أو البيع إلا بإذن كتابي. اسم المؤلف والتواريخ مسجّلة في السجل العام لهذا المشروع على GitHub.",ed_ru_christian:"النسخة المسيحية · Русский",ed_ru_christian_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_ru_islamic:"النسخة الإسلامية · Русский",ed_ru_islamic_d:"مواقيت الصلاة مع تنبيه صوتي.",ed_japanese:"نسخة بلا صلاة · 日本語",ed_japanese_d:"بدون محتوى الصلاة.",ed_korean:"نسخة بلا صلاة · 한국어",ed_korean_d:"بدون محتوى الصلاة.",ed_german:"نسخة بلا صلاة · Deutsch",ed_german_d:"بدون محتوى الصلاة.",ed_hindu:"النسخة الهندوسية · हिन्दी",ed_hindu_d:"مواقيت الصلاة.",ed_christian_hi:"النسخة المسيحية · हिन्दी",ed_christian_hi_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_sikh:"النسخة السيخية · हिन्दी",ed_sikh_d:"مواقيت الصلاة.",ed_islamic_id:"النسخة الإسلامية · Bahasa Indonesia",ed_islamic_id_d:"مواقيت الصلاة مع تنبيه صوتي.",ed_buddhist:"النسخة البوذية · ไทย",ed_buddhist_d:"٤ أوقات صلاة يومية.",ed_islamic_ms:"النسخة الإسلامية · Bahasa Melayu",ed_islamic_ms_d:"مواقيت الصلاة مع تنبيه صوتي.",ed_christian_fil:"النسخة المسيحية · Filipino",ed_christian_fil_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_islamic_fil:"النسخة الإسلامية · Filipino",ed_islamic_fil_d:"مواقيت الصلاة مع تنبيه صوتي.",ed_christian_es:"النسخة المسيحية · Español",ed_christian_es_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_christian_pt_pt:"النسخة المسيحية · Português",ed_christian_pt_pt_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_christian_pt_br:"النسخة المسيحية · Português",ed_christian_pt_br_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_christian_es_mx:"النسخة المسيحية · Español",ed_christian_es_mx_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_christian_am:"النسخة المسيحية · አማርኛ",ed_christian_am_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_christian_fr:"النسخة المسيحية · Français",ed_christian_fr_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_christian_ng:"النسخة المسيحية · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_christian_ss:"النسخة المسيحية · Arabi Juba",ed_christian_ss_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_christian_za:"النسخة المسيحية · isiZulu · Afrikaans",ed_christian_za_d:"٤ صلوات يومية: باكر، الثالثة، الغروب، النوم.",ed_islamic_am:"النسخة الإسلامية · አማርኛ",ed_islamic_am_d:"مواقيت الصلاة مع تنبيه صوتي.",ed_islamic_ng_ha:"النسخة الإسلامية · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"مواقيت الصلاة مع تنبيه صوتي.",greetMorning:"نهارك سعيد يا {name}!",greetAfternoon:"نهارك سعيد يا {name}!",greetEvening:"مساء الخير يا {name}!",servantTitle:"الغالي",pillCheck:"🔍 افحص مسج",pillCheckD:"الصق مسج محوّل، وخذ جواب واضح.",pillExplain:"💬 اشرحها",pillExplainD:"اسمع السبب بكلام بسيط.",pillRead:"🔊 اقرها بصوت عالي",pillReadD:"اسمع الحكم بصوت عالي.",pillNext:"➡️ الخطوات الجاية",pillNextD:"وش تسوي بعد الحكم.",pillReport:"📄 سوّ تقرير",pillReportD:"تقرير بسيط من الحكم.",moreSatarTitle:"المزيد في ستار",pillMsg:"المسجات",pillMsgD:"محادثات تبقى على تلفونك.",pillSound:"الصوت",pillSoundD:"مستوى صوت النطق والراديو.",pillPrayer:"مواقيت الصلاة",pillPrayerD:"مواقيت اليوم، على تلفونك.",pillRadio:"الراديو",pillRadioD:"Sunday Morning والقنوات المباشرة.",pillWallet:"دفتر الكاش",pillWalletD:"ملاحظات فلوسك، على تلفونك.",pillMirror:"المرآة",pillMirrorD:"شوف نفسك. ما ينحفظ شي.",pillQr:"فحص رمز QR",pillQrD:"شيّك على الرمز قبل ما تفتحه.",askBar:"الغالي",obThemeTitle:"اختر مظهرك",obThemeSub:"اختر نمط لستار. تقدر تغيّره بعدين من الإعدادات.",obNameQ:"وش نناديك؟",obNameSub:"اسمك يطلع في التحية. يبقى على تلفونك فقط.",obNamePh:"اسمك",obContinue:"كمّل",obSkip:"تخطَّ",obLangTitle:"اختر لغتك",obLangSub:"تقدر تغيّرها بأي وقت.",obStart:"ابدأ",obDone:"تم",moreSettings:"الإعدادات",setTheme:"المظهر",setThemeD:"غيّر مظهر ستار.",setName:"اسمك",setNameD:"الاسم في التحية."},
+zh:{tag:"在相信之前，先检查转发的信息。",sub:"为你的手机设计。部分功能需要联网。",yours:"它是你们的，为你们 — 为了人们. Elghaly LLC",choose:"选择你的版本",ed_plain:"无礼拜版",ed_plain_d:"不含礼拜内容。",ed_christian:"基督教版",ed_christian_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_islamic:"伊斯兰版",ed_islamic_d:"礼拜时间 + 宣礼。",ed_chinese:"中文版",ed_chinese_d:"中文礼拜时间 — 稍后推出。",open:"打开",soon:"即将推出",lic:"© 2026 Wyndham Heaven (elghaly)。保留所有权利。",warn:"未经书面许可，禁止复制、再利用或出售。作者及日期记录在本项目于 GitHub 的公开历史中。",ed_ru_christian:"基督教版 · Русский",ed_ru_christian_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_ru_islamic:"伊斯兰版 · Русский",ed_ru_islamic_d:"礼拜时间，语音播报。",ed_japanese:"无宗教版 · 日本語",ed_japanese_d:"不含宗教内容。",ed_korean:"无宗教版 · 한국어",ed_korean_d:"不含宗教内容。",ed_german:"无宗教版 · Deutsch",ed_german_d:"不含宗教内容。",ed_hindu:"印度教版 · हिन्दी",ed_hindu_d:"礼拜时间。",ed_christian_hi:"基督教版 · हिन्दी",ed_christian_hi_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_sikh:"锡克教版 · हिन्दी",ed_sikh_d:"礼拜时间。",ed_islamic_id:"伊斯兰版 · Bahasa Indonesia",ed_islamic_id_d:"礼拜时间，语音播报。",ed_buddhist:"佛教版 · ไทย",ed_buddhist_d:"每日4次祈祷时间。",ed_islamic_ms:"伊斯兰版 · Bahasa Melayu",ed_islamic_ms_d:"礼拜时间，语音播报。",ed_christian_fil:"基督教版 · Filipino",ed_christian_fil_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_islamic_fil:"伊斯兰版 · Filipino",ed_islamic_fil_d:"礼拜时间，语音播报。",ed_christian_es:"基督教版 · Español",ed_christian_es_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_christian_pt_pt:"基督教版 · Português",ed_christian_pt_pt_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_christian_pt_br:"基督教版 · Português",ed_christian_pt_br_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_christian_es_mx:"基督教版 · Español",ed_christian_es_mx_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_christian_am:"基督教版 · አማርኛ",ed_christian_am_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_christian_fr:"基督教版 · Français",ed_christian_fr_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_christian_ng:"基督教版 · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_christian_ss:"基督教版 · Arabi Juba",ed_christian_ss_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_christian_za:"基督教版 · isiZulu · Afrikaans",ed_christian_za_d:"每日4次祈祷：晨祷、第三时、黄昏、睡前。",ed_islamic_am:"伊斯兰版 · አማርኛ",ed_islamic_am_d:"礼拜时间，语音播报。",ed_islamic_ng_ha:"伊斯兰版 · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"礼拜时间，语音播报。",obThemeTitle:"选择外观",obThemeSub:"为 Satar 选择一种风格。以后可以在设置中更改。",obNameQ:"我们该怎么称呼你？",obNameSub:"你的名字会出现在问候语中，仅保存在本机。",obNamePh:"你的名字",obContinue:"继续",obSkip:"跳过",obLangTitle:"选择语言",obLangSub:"随时可以更改。",obStart:"开始",obDone:"完成",moreSettings:"设置",setTheme:"主题",setThemeD:"更改 Satar 的外观。",setName:"你的名字",setNameD:"问候语中使用的名字。"},
+ja:{tag:"信じる前に、転送されたメッセージを確認しましょう。",sub:"スマートフォンのために作りました。一部の機能はインターネットを使います。",yours:"これはあなたのもの、あなたのために — みんなのために. Elghaly LLC",choose:"バージョンを選んでください",ed_plain:"祈りなし版",ed_plain_d:"祈りの内容はありません。",ed_christian:"キリスト教版",ed_christian_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_islamic:"イスラム版",ed_islamic_d:"礼拝時間 + アザーン。",ed_chinese:"中国語版 · 中文版",ed_chinese_d:"中国語の礼拝時間 — 後ほど。",ed_ru_christian:"キリスト教版 · Русский",ed_ru_christian_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_ru_islamic:"イスラム版 · Русский",ed_ru_islamic_d:"礼拝時間を音声でお知らせ。",ed_japanese:"無宗教版 · 日本語",ed_japanese_d:"宗教的な内容はありません。",ed_korean:"無宗教版 · 한국어",ed_korean_d:"宗教的な内容はありません。",ed_german:"無宗教版 · Deutsch",ed_german_d:"宗教的な内容はありません。",open:"開く",soon:"近日公開",lic:"© 2026 Wyndham Heaven (elghaly). すべての権利は留保されています。",warn:"書面による許可なく、複製、再利用、販売することはできません。著者名と日付は、このプロジェクトのGitHub上の公開履歴に記録されています。",ed_hindu:"ヒンドゥー教版 · हिन्दी",ed_hindu_d:"礼拝時間。",ed_christian_hi:"キリスト教版 · हिन्दी",ed_christian_hi_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_sikh:"シク教版 · हिन्दी",ed_sikh_d:"礼拝時間。",ed_islamic_id:"イスラム版 · Bahasa Indonesia",ed_islamic_id_d:"礼拝時間を音声でお知らせ。",ed_buddhist:"仏教版 · ไทย",ed_buddhist_d:"1日4回の祈り。",ed_islamic_ms:"イスラム版 · Bahasa Melayu",ed_islamic_ms_d:"礼拝時間を音声でお知らせ。",ed_christian_fil:"キリスト教版 · Filipino",ed_christian_fil_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_islamic_fil:"イスラム版 · Filipino",ed_islamic_fil_d:"礼拝時間を音声でお知らせ。",ed_christian_es:"キリスト教版 · Español",ed_christian_es_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_christian_pt_pt:"キリスト教版 · Português",ed_christian_pt_pt_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_christian_pt_br:"キリスト教版 · Português",ed_christian_pt_br_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_christian_es_mx:"キリスト教版 · Español",ed_christian_es_mx_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_christian_am:"キリスト教版 · አማርኛ",ed_christian_am_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_christian_fr:"キリスト教版 · Français",ed_christian_fr_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_christian_ng:"キリスト教版 · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_christian_ss:"キリスト教版 · Arabi Juba",ed_christian_ss_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_christian_za:"キリスト教版 · isiZulu · Afrikaans",ed_christian_za_d:"1日4回の祈り：朝、第三時、黄昏、就寝前。",ed_islamic_am:"イスラム版 · አማርኛ",ed_islamic_am_d:"礼拝時間を音声でお知らせ。",ed_islamic_ng_ha:"イスラム版 · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"礼拝時間を音声でお知らせ。"},
+ko:{tag:"믿기 전에 전달된 메시지를 확인하세요.",sub:"휴대전화를 위해 만들었습니다. 일부 기능은 인터넷을 사용합니다.",yours:"이것은 당신의 것, 당신을 위해 — 사람들을 위해. Elghaly LLC",choose:"버전을 선택하세요",ed_plain:"기도 없는 버전",ed_plain_d:"기도 내용이 없습니다.",ed_christian:"기독교 버전",ed_christian_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_islamic:"이슬람 버전",ed_islamic_d:"기도 시간 + 아잔.",ed_chinese:"중국어 버전 · 中文版",ed_chinese_d:"중국어 기도 시간 — 나중에.",ed_ru_christian:"기독교 버전 · Русский",ed_ru_christian_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_ru_islamic:"이슬람 버전 · Русский",ed_ru_islamic_d:"기도 시간 음성 안내.",ed_japanese:"무종교 버전 · 日本語",ed_japanese_d:"종교 내용이 없습니다.",ed_korean:"무종교 버전 · 한국어",ed_korean_d:"종교 내용이 없습니다.",ed_german:"무종교 버전 · Deutsch",ed_german_d:"종교 내용이 없습니다.",open:"열기",soon:"곧 출시",lic:"© 2026 Wyndham Heaven (elghaly). 모든 권리 보유.",warn:"서면 허가 없이 복사, 재사용, 판매할 수 없습니다. 저자명과 날짜는 이 프로젝트의 GitHub 공개 기록에 남아 있습니다.",ed_hindu:"힌두교 버전 · हिन्दी",ed_hindu_d:"기도 시간.",ed_christian_hi:"기독교 버전 · हिन्दी",ed_christian_hi_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_sikh:"시크교 버전 · हिन्दी",ed_sikh_d:"기도 시간.",ed_islamic_id:"이슬람 버전 · Bahasa Indonesia",ed_islamic_id_d:"기도 시간 음성 안내.",ed_buddhist:"불교 버전 · ไทย",ed_buddhist_d:"하루 4번 기도.",ed_islamic_ms:"이슬람 버전 · Bahasa Melayu",ed_islamic_ms_d:"기도 시간 음성 안내.",ed_christian_fil:"기독교 버전 · Filipino",ed_christian_fil_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_islamic_fil:"이슬람 버전 · Filipino",ed_islamic_fil_d:"기도 시간 음성 안내.",ed_christian_es:"기독교 버전 · Español",ed_christian_es_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_christian_pt_pt:"기독교 버전 · Português",ed_christian_pt_pt_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_christian_pt_br:"기독교 버전 · Português",ed_christian_pt_br_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_christian_es_mx:"기독교 버전 · Español",ed_christian_es_mx_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_christian_am:"기독교 버전 · አማርኛ",ed_christian_am_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_christian_fr:"기독교 버전 · Français",ed_christian_fr_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_christian_ng:"기독교 버전 · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_christian_ss:"기독교 버전 · Arabi Juba",ed_christian_ss_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_christian_za:"기독교 버전 · isiZulu · Afrikaans",ed_christian_za_d:"하루 4번 기도: 아침, 제3시, 저녁, 취침 전.",ed_islamic_am:"이슬람 버전 · አማርኛ",ed_islamic_am_d:"기도 시간 음성 안내.",ed_islamic_ng_ha:"이슬람 버전 · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"기도 시간 음성 안내."},
+de:{tag:"Prüfen Sie eine Weiterleitung, bevor Sie ihr vertrauen.",sub:"Für Ihr Telefon gemacht. Einige Funktionen nutzen das Internet.",yours:"Es gehört Ihnen, für Sie — für die Menschen. Elghaly LLC",choose:"Wählen Sie Ihre Version",ed_plain:"Version ohne Gebete",ed_plain_d:"Ohne Gebetsinhalte.",ed_christian:"Christliche Version",ed_christian_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_islamic:"Islamische Version",ed_islamic_d:"Gebetszeiten + Adhan.",ed_chinese:"Chinesische Version · 中文版",ed_chinese_d:"Chinesische Gebetszeiten — später.",ed_ru_christian:"Christliche Version · Русский",ed_ru_christian_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_ru_islamic:"Islamische Version · Русский",ed_ru_islamic_d:"Gebetszeiten mit Sprachansage.",ed_japanese:"Version ohne Gebete · 日本語",ed_japanese_d:"Kein Gebetsinhalt.",ed_korean:"Version ohne Gebete · 한국어",ed_korean_d:"Kein Gebetsinhalt.",ed_german:"Version ohne Gebete · Deutsch",ed_german_d:"Kein Gebetsinhalt.",open:"Öffnen",soon:"Bald",lic:"© 2026 Wyndham Heaven (elghaly). Alle Rechte vorbehalten.",warn:"Kopieren, Weiterverwenden oder Verkaufen nur mit schriftlicher Genehmigung. Autorenschaft und Daten sind in der öffentlichen Geschichte dieses Projekts auf GitHub festgehalten.",ed_hindu:"Hinduistische Version · हिन्दी",ed_hindu_d:"Gebetszeiten.",ed_christian_hi:"Christliche Version · हिन्दी",ed_christian_hi_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_sikh:"Sikh-Version · हिन्दी",ed_sikh_d:"Gebetszeiten.",ed_islamic_id:"Islamische Version · Bahasa Indonesia",ed_islamic_id_d:"Gebetszeiten mit Sprachansage.",ed_buddhist:"Buddhistische Version · ไทย",ed_buddhist_d:"4 Gebetszeiten täglich.",ed_islamic_ms:"Islamische Version · Bahasa Melayu",ed_islamic_ms_d:"Gebetszeiten mit Sprachansage.",ed_christian_fil:"Christliche Version · Filipino",ed_christian_fil_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_islamic_fil:"Islamische Version · Filipino",ed_islamic_fil_d:"Gebetszeiten mit Sprachansage.",ed_christian_es:"Christliche Version · Español",ed_christian_es_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_christian_pt_pt:"Christliche Version · Português",ed_christian_pt_pt_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_christian_pt_br:"Christliche Version · Português",ed_christian_pt_br_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_christian_es_mx:"Christliche Version · Español",ed_christian_es_mx_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_christian_am:"Christliche Version · አማርኛ",ed_christian_am_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_christian_fr:"Christliche Version · Français",ed_christian_fr_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_christian_ng:"Christliche Version · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_christian_ss:"Christliche Version · Arabi Juba",ed_christian_ss_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_christian_za:"Christliche Version · isiZulu · Afrikaans",ed_christian_za_d:"4 tägliche Gebete: morgens, dritte Stunde, Sonnenuntergang, Schlafengehen.",ed_islamic_am:"Islamische Version · አማርኛ",ed_islamic_am_d:"Gebetszeiten mit Sprachansage.",ed_islamic_ng_ha:"Islamische Version · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"Gebetszeiten mit Sprachansage."},
+hi:{tag:"भरोसा करने से पहले फ़ॉरवर्ड संदेश की जाँच करें।",sub:"आपके फ़ोन के लिए बना है। कुछ सुविधाएँ इंटरनेट का उपयोग करती हैं।",yours:"यह आपका है, आपके लिए — लोगों के लिए. Elghaly LLC",choose:"अपना संस्करण चुनें",ed_plain:"प्रार्थना-रहित संस्करण",ed_plain_d:"प्रार्थना सामग्री नहीं।",ed_christian:"ईसाई संस्करण",ed_christian_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_islamic:"इस्लामी संस्करण",ed_islamic_d:"नमाज़ के समय + अज़ान।",ed_chinese:"चीनी संस्करण · 中文版",ed_chinese_d:"चीनी प्रार्थना समय — बाद में।",open:"खोलें",soon:"जल्द आ रहा है",lic:"© 2026 Wyndham Heaven (elghaly). सभी अधिकार सुरक्षित।",warn:"बिना लिखित अनुमति के नकल, पुनः उपयोग या बिक्री वर्जित है। लेखक का नाम और तारीखें इस प्रोजेक्ट के GitHub पर सार्वजनिक इतिहास में दर्ज हैं।",ed_ru_christian:"ईसाई संस्करण · Русский",ed_ru_christian_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_ru_islamic:"इस्लामी संस्करण · Русский",ed_ru_islamic_d:"नमाज़ के समय, आवाज़ में सूचना।",ed_japanese:"बिना प्रार्थना वाला संस्करण · 日本語",ed_japanese_d:"कोई प्रार्थना सामग्री नहीं।",ed_korean:"बिना प्रार्थना वाला संस्करण · 한국어",ed_korean_d:"कोई प्रार्थना सामग्री नहीं।",ed_german:"बिना प्रार्थना वाला संस्करण · Deutsch",ed_german_d:"कोई प्रार्थना सामग्री नहीं।",ed_hindu:"हिंदू संस्करण · हिन्दी",ed_hindu_d:"प्रार्थना का समय।",ed_christian_hi:"ईसाई संस्करण · हिन्दी",ed_christian_hi_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_sikh:"सिख संस्करण · हिन्दी",ed_sikh_d:"प्रार्थना का समय।",ed_islamic_id:"इस्लामी संस्करण · Bahasa Indonesia",ed_islamic_id_d:"नमाज़ के समय, आवाज़ में सूचना।",ed_buddhist:"बौद्ध संस्करण · ไทย",ed_buddhist_d:"दिन में 4 बार प्रार्थना।",ed_islamic_ms:"इस्लामी संस्करण · Bahasa Melayu",ed_islamic_ms_d:"नमाज़ के समय, आवाज़ में सूचना।",ed_christian_fil:"ईसाई संस्करण · Filipino",ed_christian_fil_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_islamic_fil:"इस्लामी संस्करण · Filipino",ed_islamic_fil_d:"नमाज़ के समय, आवाज़ में सूचना।",ed_christian_es:"ईसाई संस्करण · Español",ed_christian_es_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_christian_pt_pt:"ईसाई संस्करण · Português",ed_christian_pt_pt_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_christian_pt_br:"ईसाई संस्करण · Português",ed_christian_pt_br_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_christian_es_mx:"ईसाई संस्करण · Español",ed_christian_es_mx_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_christian_am:"ईसाई संस्करण · አማርኛ",ed_christian_am_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_christian_fr:"ईसाई संस्करण · Français",ed_christian_fr_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_christian_ng:"ईसाई संस्करण · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_christian_ss:"ईसाई संस्करण · Arabi Juba",ed_christian_ss_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_christian_za:"ईसाई संस्करण · isiZulu · Afrikaans",ed_christian_za_d:"दिन में 4 प्रार्थनाएँ: सुबह, तीसरा, सूर्यास्त, नींद।",ed_islamic_am:"इस्लामी संस्करण · አማርኛ",ed_islamic_am_d:"नमाज़ के समय, आवाज़ में सूचना।",ed_islamic_ng_ha:"इस्लामी संस्करण · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"नमाज़ के समय, आवाज़ में सूचना।"},
+id:{tag:"Periksa pesan terusan sebelum Anda percaya.",sub:"Dibuat untuk ponsel Anda. Beberapa fitur menggunakan internet.",yours:"Ini milik Anda, untuk Anda — untuk orang-orang. Elghaly LLC",choose:"Pilih edisi Anda",ed_plain:"Edisi tanpa doa",ed_plain_d:"Tanpa konten doa.",ed_christian:"Edisi Kristen",ed_christian_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_islamic:"Edisi Islam",ed_islamic_d:"Waktu salat + Adzan.",ed_chinese:"Edisi Cina · 中文版",ed_chinese_d:"Waktu salat Cina — akan datang.",open:"Buka",soon:"Segera hadir",lic:"© 2026 Wyndham Heaven (elghaly). Hak cipta dilindungi.",warn:"Dilarang menyalin, menggunakan kembali, atau menjual tanpa izin tertulis. Nama penulis dan tanggal tercatat dalam riwayat publik proyek ini di GitHub.",ed_ru_christian:"Edisi Kristen · Русский",ed_ru_christian_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_ru_islamic:"Edisi Islam · Русский",ed_ru_islamic_d:"Waktu salat dengan pengumuman suara.",ed_japanese:"Edisi tanpa doa · 日本語",ed_japanese_d:"Tanpa konten doa.",ed_korean:"Edisi tanpa doa · 한국어",ed_korean_d:"Tanpa konten doa.",ed_german:"Edisi tanpa doa · Deutsch",ed_german_d:"Tanpa konten doa.",ed_hindu:"Edisi Hindu · हिन्दी",ed_hindu_d:"4 waktu doa harian.",ed_christian_hi:"Edisi Kristen · हिन्दी",ed_christian_hi_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_sikh:"Edisi Sikh · हिन्दी",ed_sikh_d:"4 waktu doa harian.",ed_islamic_id:"Edisi Islam · Bahasa Indonesia",ed_islamic_id_d:"Waktu salat dengan pengumuman suara.",ed_buddhist:"Edisi Buddha · ไทย",ed_buddhist_d:"4 waktu doa harian.",ed_islamic_ms:"Edisi Islami · Bahasa Melayu",ed_islamic_ms_d:"Waktu salat dengan pengumuman suara.",ed_christian_fil:"Edisi Kristen · Filipino",ed_christian_fil_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_islamic_fil:"Edisi Islam · Filipino",ed_islamic_fil_d:"Waktu salat dengan pengumuman suara.",ed_christian_es:"Edisi Kristen · Español",ed_christian_es_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_pt_pt:"Edisi Kristen · Português",ed_christian_pt_pt_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_pt_br:"Edisi Kristen · Português",ed_christian_pt_br_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_es_mx:"Edisi Kristen · Español",ed_christian_es_mx_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_am:"Edisi Kristen · አማርኛ",ed_christian_am_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_fr:"Edisi Kristen · Français",ed_christian_fr_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_ng:"Edisi Kristen · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_ss:"Edisi Kristen · Arabi Juba",ed_christian_ss_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_za:"Edisi Kristen · isiZulu · Afrikaans",ed_christian_za_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_islamic_am:"Edisi Islam · አማርኛ",ed_islamic_am_d:"Waktu salat dengan pengumuman suara.",ed_islamic_ng_ha:"Edisi Islam · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"Waktu salat dengan pengumuman suara."},
+th:{tag:"ตรวจสอบข้อความที่ส่งต่อก่อนเชื่อ",sub:"ออกแบบมาสำหรับโทรศัพท์ของคุณ บางฟีเจอร์ใช้อินเทอร์เน็ต",yours:"นี่คือของคุณ เพื่อคุณ — เพื่อผู้คน. Elghaly LLC",choose:"เลือกฉบับของคุณ",ed_plain:"ฉบับไม่มีบทสวด",ed_plain_d:"ไม่มีเนื้อหาการสวดมนต์",ed_christian:"ฉบับคริสเตียน",ed_christian_d:"สวดมนต์วันละ 4 ครั้ง: เช้า ช่วงที่สาม เย็น ก่อนนอน",ed_islamic:"ฉบับอิสลาม",ed_islamic_d:"เวลาละหมาด + อาซาน",ed_chinese:"ฉบับจีน · 中文版",ed_chinese_d:"เวลาสวดมนต์ภาษาจีน — เร็วๆ นี้",open:"เปิด",soon:"เร็วๆ นี้",lic:"© 2026 Wyndham Heaven (elghaly) สงวนลิขสิทธิ์",warn:"ห้ามคัดลอก ใช้ซ้ำ หรือขายโดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร ชื่อผู้เขียนและวันที่บันทึกอยู่ในประวัติสาธารณะของโครงการนี้บน GitHub",ed_ru_christian:"ฉบับคริสเตียน · Русский",ed_ru_christian_d:"สวดมนต์วันละ 4 ครั้ง: เช้า ช่วงที่สาม เย็น ก่อนนอน",ed_ru_islamic:"ฉบับอิสลาม · Русский",ed_ru_islamic_d:"เวลาละหมาด พร้อมเสียงแจ้งเตือน",ed_japanese:"ฉบับไม่มีคำสวด · 日本語",ed_japanese_d:"ไม่มีเนื้อหาทางศาสนา",ed_korean:"ฉบับไม่มีคำสวด · 한국어",ed_korean_d:"ไม่มีเนื้อหาทางศาสนา",ed_german:"ฉบับไม่มีคำสวด · Deutsch",ed_german_d:"ไม่มีเนื้อหาทางศาสนา",ed_hindu:"ฉบับฮินดู · हिन्दी",ed_hindu_d:"สวดมนต์วันละ 4 ครั้ง",ed_christian_hi:"ฉบับคริสเตียน · हिन्दी",ed_christian_hi_d:"สวดมนต์วันละ 4 ครั้ง: เช้า ช่วงที่สาม เย็น ก่อนนอน",ed_sikh:"ฉบับซิกข์ · हिन्दी",ed_sikh_d:"สวดมนต์วันละ 4 ครั้ง",ed_islamic_id:"ฉบับอิสลาม · Bahasa Indonesia",ed_islamic_id_d:"เวลาละหมาด พร้อมเสียงแจ้งเตือน",ed_buddhist:"ฉบับพุทธ · ไทย",ed_buddhist_d:"สวดมนต์วันละ 4 ครั้ง",ed_islamic_ms:"ฉบับอิสลาม · Bahasa Melayu",ed_islamic_ms_d:"เวลาละหมาด พร้อมเสียงแจ้งเตือน",ed_christian_fil:"ฉบับคริสต์ · Filipino",ed_christian_fil_d:"สวดมนต์วันละ 4 ครั้ง: เช้า, ชั่วโมงที่สาม, พระอาทิตย์ตก, ก่อนนอน",ed_islamic_fil:"ฉบับอิสลาม · Filipino",ed_islamic_fil_d:"เวลาละหมาด พร้อมเสียงแจ้งเตือน",ed_christian_es:"ฉบับคริสต์ · Español",ed_christian_es_d:"สวดมนต์วันละ 4 ครั้ง: เช้า, ชั่วโมงที่สาม, พระอาทิตย์ตก, ก่อนนอน",ed_christian_pt_pt:"ฉบับคริสต์ · Português",ed_christian_pt_pt_d:"สวดมนต์วันละ 4 ครั้ง: เช้า, ชั่วโมงที่สาม, พระอาทิตย์ตก, ก่อนนอน",ed_christian_pt_br:"ฉบับคริสต์ · Português",ed_christian_pt_br_d:"สวดมนต์วันละ 4 ครั้ง: เช้า, ชั่วโมงที่สาม, พระอาทิตย์ตก, ก่อนนอน",ed_christian_es_mx:"ฉบับคริสต์ · Español",ed_christian_es_mx_d:"สวดมนต์วันละ 4 ครั้ง: เช้า, ชั่วโมงที่สาม, พระอาทิตย์ตก, ก่อนนอน",ed_christian_am:"ฉบับคริสเตียน · አማርኛ",ed_christian_am_d:"สวดมนต์วันละ 4 ครั้ง: เช้า ช่วงที่สาม เย็น ก่อนนอน",ed_christian_fr:"ฉบับคริสเตียน · Français",ed_christian_fr_d:"สวดมนต์วันละ 4 ครั้ง: เช้า ช่วงที่สาม เย็น ก่อนนอน",ed_christian_ng:"ฉบับคริสเตียน · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"สวดมนต์วันละ 4 ครั้ง: เช้า ช่วงที่สาม เย็น ก่อนนอน",ed_christian_ss:"ฉบับคริสเตียน · Arabi Juba",ed_christian_ss_d:"สวดมนต์วันละ 4 ครั้ง: เช้า ช่วงที่สาม เย็น ก่อนนอน",ed_christian_za:"ฉบับคริสเตียน · isiZulu · Afrikaans",ed_christian_za_d:"สวดมนต์วันละ 4 ครั้ง: เช้า ช่วงที่สาม เย็น ก่อนนอน",ed_islamic_am:"ฉบับอิสลาม · አማርኛ",ed_islamic_am_d:"เวลาละหมาด พร้อมเสียงแจ้งเตือน",ed_islamic_ng_ha:"ฉบับอิสลาม · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"เวลาละหมาด พร้อมเสียงแจ้งเตือน"},
+ms:{tag:"Semak kiriman sebelum anda mempercayainya.",sub:"Dibina untuk telefon anda. Sesetengah ciri menggunakan internet.",yours:"Ia milik anda, untuk anda — untuk semua orang. Elghaly LLC",choose:"Pilih edisi anda",ed_plain:"Edisi tanpa doa",ed_plain_d:"Tiada kandungan doa.",ed_christian:"Edisi Kristian",ed_christian_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_islamic:"Edisi Islam",ed_islamic_d:"Waktu solat + Azan.",ed_chinese:"Edisi Cina · 中文版",ed_chinese_d:"Waktu solat Cina — akan datang.",open:"Buka",soon:"Akan datang",lic:"© 2026 Wyndham Heaven (elghaly). Semua hak terpelihara.",warn:"Tiada penyalinan, penggunaan semula atau penjualan tanpa kebenaran bertulis. Kepengarangan dan tarikh direkodkan dalam sejarah awam projek ini di GitHub.",ed_ru_christian:"Edisi Kristian · Русский",ed_ru_christian_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_ru_islamic:"Edisi Islam · Русский",ed_ru_islamic_d:"Waktu solat dengan pengumuman suara.",ed_japanese:"Edisi tanpa doa · 日本語",ed_japanese_d:"Tiada kandungan doa.",ed_korean:"Edisi tanpa doa · 한국어",ed_korean_d:"Tiada kandungan doa.",ed_islamic_ms:"Edisi Islam · Bahasa Melayu",ed_islamic_ms_d:"Waktu solat dengan pengumuman suara.",ed_christian_fil:"Edisi Kristian · Filipino",ed_christian_fil_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_islamic_fil:"Edisi Islam · Filipino",ed_islamic_fil_d:"Waktu solat dengan pengumuman suara.",ed_christian_es:"Edisi Kristian · Español",ed_christian_es_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_pt_pt:"Edisi Kristian · Português",ed_christian_pt_pt_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_pt_br:"Edisi Kristian · Português",ed_christian_pt_br_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_es_mx:"Edisi Kristian · Español",ed_christian_es_mx_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_buddhist:"Edisi Buddha · ไทย",ed_buddhist_d:"4 waktu solat sehari.",ed_christian_hi:"Edisi Kristian · हिन्दी",ed_christian_hi_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_german:"Edisi tanpa doa · Deutsch",ed_german_d:"Tiada kandungan doa.",ed_hindu:"Edisi Hindu · हिन्दी",ed_hindu_d:"Waktu solat.",ed_islamic_id:"Edisi Islam · Bahasa Indonesia",ed_islamic_id_d:"Waktu solat dengan pengumuman suara.",ed_sikh:"Edisi Sikh · हिन्दी",ed_sikh_d:"Waktu solat.",ed_christian_am:"Edisi Kristian · አማርኛ",ed_christian_am_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_fr:"Edisi Kristian · Français",ed_christian_fr_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_ng:"Edisi Kristian · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_ss:"Edisi Kristian · Arabi Juba",ed_christian_ss_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_christian_za:"Edisi Kristian · isiZulu · Afrikaans",ed_christian_za_d:"4 doa harian: pagi, ketiga, senja, tidur.",ed_islamic_am:"Edisi Islam · አማርኛ",ed_islamic_am_d:"Waktu solat dengan pengumuman suara.",ed_islamic_ng_ha:"Edisi Islam · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"Waktu solat dengan pengumuman suara."},
+fil:{tag:"Suriin ang isang forward bago ka magtiwala.",sub:"Ginawa para sa iyong telepono. May ilang feature na gumagamit ng internet.",yours:"Ito ay sa iyo, para sa iyo — para sa mga tao. Elghaly LLC",choose:"Piliin ang iyong edisyon",ed_plain:"Edisyong walang dasal",ed_plain_d:"Walang nilalamang dasal.",ed_christian:"Edisyong Kristiyano",ed_christian_d:"4 na pang-araw-araw na panalangin: umaga, ikatlo, paglubog, pagtulog.",ed_islamic:"Edisyong Islam",ed_islamic_d:"Mga oras ng pagdarasal + Adhan.",ed_chinese:"Edisyong Tsino · 中文版",ed_chinese_d:"Mga oras ng panalangin sa Tsino — sa susunod.",open:"Buksan",soon:"Malapit na",lic:"© 2026 Wyndham Heaven (elghaly). Nakalaan ang lahat ng karapatan.",warn:"Walang pagkopya, muling paggamit, o pagbebenta nang walang nakasulat na pahintulot. Ang pangalan ng may-akda at mga petsa ay nakatala sa pampublikong kasaysayan ng proyektong ito sa GitHub.",ed_ru_christian:"Edisyong Kristiyano · Русский",ed_ru_christian_d:"4 na pang-araw-araw na panalangin: umaga, ikatlo, paglubog, pagtulog.",ed_ru_islamic:"Edisyong Islam · Русский",ed_ru_islamic_d:"Mga oras ng pagdarasal, inaanunsyo sa boses.",ed_japanese:"Edisyong walang panalangin · 日本語",ed_japanese_d:"Walang nilalamang panalangin.",ed_korean:"Edisyong walang panalangin · 한국어",ed_korean_d:"Walang nilalamang panalangin.",ed_german:"Edisyong walang panalangin · Deutsch",ed_german_d:"Walang nilalamang panalangin.",ed_hindu:"Edisyong Hindu · हिन्दी",ed_hindu_d:"Mga oras ng panalangin — tantiya lamang.",ed_christian_hi:"Edisyong Kristiyano · हिन्दी",ed_christian_hi_d:"4 na pang-araw-araw na panalangin: umaga, ikatlo, paglubog, pagtulog.",ed_sikh:"Edisyong Sikh · हिन्दी",ed_sikh_d:"Mga oras ng panalangin — tantiya lamang.",ed_islamic_id:"Edisyong Islam · Bahasa Indonesia",ed_islamic_id_d:"Mga oras ng pagdarasal, inaanunsyo sa boses.",ed_buddhist:"Edisyong Buddhist · ไทย",ed_buddhist_d:"Mga oras ng panalangin — tantiya lamang.",ed_islamic_ms:"Edisyong Islam · Bahasa Melayu",ed_islamic_ms_d:"Mga oras ng pagdarasal, inaanunsyo sa boses.",ed_christian_fil:"Edisyong Kristiyano · Filipino",ed_christian_fil_d:"4 na pang-araw-araw na panalangin: umaga, ikatlo, paglubog, pagtulog.",ed_islamic_fil:"Edisyong Islam · Filipino",ed_islamic_fil_d:"Mga oras ng pagdarasal, inaanunsyo sa boses.",ed_christian_es:"Edisyong Kristiyano · Español",ed_christian_es_d:"4 na panalangin araw-araw: umaga, ikatlo, paglubog ng araw, pagtulog.",ed_christian_pt_pt:"Edisyong Kristiyano · Português",ed_christian_pt_pt_d:"4 na panalangin araw-araw: umaga, ikatlo, paglubog ng araw, pagtulog.",ed_christian_pt_br:"Edisyong Kristiyano · Português",ed_christian_pt_br_d:"4 na panalangin araw-araw: umaga, ikatlo, paglubog ng araw, pagtulog.",ed_christian_es_mx:"Edisyong Kristiyano · Español",ed_christian_es_mx_d:"4 na panalangin araw-araw: umaga, ikatlo, paglubog ng araw, pagtulog.",ed_christian_am:"Edisyong Kristiyano · አማርኛ",ed_christian_am_d:"4 na pang-araw-araw na panalangin: umaga, ikatlo, paglubog, pagtulog.",ed_christian_fr:"Edisyong Kristiyano · Français",ed_christian_fr_d:"4 na pang-araw-araw na panalangin: umaga, ikatlo, paglubog, pagtulog.",ed_christian_ng:"Edisyong Kristiyano · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"4 na pang-araw-araw na panalangin: umaga, ikatlo, paglubog, pagtulog.",ed_christian_ss:"Edisyong Kristiyano · Arabi Juba",ed_christian_ss_d:"4 na pang-araw-araw na panalangin: umaga, ikatlo, paglubog, pagtulog.",ed_christian_za:"Edisyong Kristiyano · isiZulu · Afrikaans",ed_christian_za_d:"4 na pang-araw-araw na panalangin: umaga, ikatlo, paglubog, pagtulog.",ed_islamic_am:"Edisyong Islam · አማርኛ",ed_islamic_am_d:"Mga oras ng pagdarasal, inaanunsyo sa boses.",ed_islamic_ng_ha:"Edisyong Islam · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"Mga oras ng pagdarasal, inaanunsyo sa boses."},
+es:{tag:"Revisa un reenvío antes de confiar en él.",sub:"Hecho para tu teléfono. Algunas funciones usan internet.",yours:"Es tuyo, para ti — para la gente. Elghaly LLC",choose:"Elige tu edición",ed_plain:"Edición sin oración",ed_plain_d:"Sin contenido de oración.",ed_christian:"Edición cristiana",ed_christian_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_islamic:"Edición islámica",ed_islamic_d:"Horarios de oración + Adhan.",ed_chinese:"Edición china · 中文版",ed_chinese_d:"Horarios de oración chinos — próximamente.",open:"Abrir",soon:"Próximamente",lic:"© 2026 Wyndham Heaven (elghaly). Todos los derechos reservados.",warn:"Sin copia, reutilización ni venta sin permiso por escrito. La autoría y las fechas están registradas en la historia pública de este proyecto en GitHub.",ed_ru_christian:"Edición cristiana · Русский",ed_ru_christian_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_ru_islamic:"Edición islámica · Русский",ed_ru_islamic_d:"Horarios de oración con aviso por voz.",ed_japanese:"Edición sin oración · 日本語",ed_japanese_d:"Sin contenido de oración.",ed_korean:"Edición sin oración · 한국어",ed_korean_d:"Sin contenido de oración.",ed_german:"Edición sin oración · Deutsch",ed_german_d:"Sin contenido de oración.",ed_christian_es:"Edición cristiana · Español",ed_christian_es_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_pt_pt:"Edición cristiana · Português",ed_christian_pt_pt_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_pt_br:"Edición cristiana · Português",ed_christian_pt_br_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_es_mx:"Edición cristiana · Español",ed_christian_es_mx_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_buddhist:"Edición budista · ไทย",ed_buddhist_d:"4 horarios de oración diarios.",ed_christian_fil:"Edición cristiana · Filipino",ed_christian_fil_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_hi:"Edición cristiana · हिन्दी",ed_christian_hi_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_hindu:"Edición hindú · हिन्दी",ed_hindu_d:"Horarios de oración.",ed_islamic_fil:"Edición islámica · Filipino",ed_islamic_fil_d:"Horarios de oración con aviso por voz.",ed_islamic_id:"Edición islámica · Bahasa Indonesia",ed_islamic_id_d:"Horarios de oración con aviso por voz.",ed_islamic_ms:"Edición islámica · Bahasa Melayu",ed_islamic_ms_d:"Horarios de oración con aviso por voz.",ed_sikh:"Edición sij · हिन्दी",ed_sikh_d:"Horarios de oración.",ed_christian_am:"Edición cristiana · አማርኛ",ed_christian_am_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_fr:"Edición cristiana · Français",ed_christian_fr_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_ng:"Edición cristiana · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_ss:"Edición cristiana · Arabi Juba",ed_christian_ss_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_za:"Edición cristiana · isiZulu · Afrikaans",ed_christian_za_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_islamic_am:"Edición islámica · አማርኛ",ed_islamic_am_d:"Horarios de oración con aviso por voz.",ed_islamic_ng_ha:"Edición islámica · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"Horarios de oración con aviso por voz."},
+"pt-PT":{tag:"Verifica um reencaminhamento antes de confiares nele.",sub:"Feito para o teu telefone. Algumas funções usam a internet.",yours:"É teu, para ti — para as pessoas. Elghaly LLC",choose:"Escolhe a tua versão",ed_plain:"Versão sem oração",ed_plain_d:"Sem conteúdo de oração.",ed_christian:"Versão cristã",ed_christian_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_islamic:"Versão islâmica",ed_islamic_d:"Horários de oração + Adhan.",ed_chinese:"Versão chinesa · 中文版",ed_chinese_d:"Horários de oração chineses — em breve.",open:"Abrir",soon:"Em breve",lic:"© 2026 Wyndham Heaven (elghaly). Todos os direitos reservados.",warn:"Sem cópia, reutilização ou venda sem autorização por escrito. A autoria e as datas estão registadas na história pública deste projeto no GitHub.",ed_ru_christian:"Versão cristã · Русский",ed_ru_christian_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_ru_islamic:"Versão islâmica · Русский",ed_ru_islamic_d:"Horários de oração com aviso por voz.",ed_japanese:"Versão sem orações · 日本語",ed_japanese_d:"Sem conteúdo de oração.",ed_korean:"Versão sem orações · 한국어",ed_korean_d:"Sem conteúdo de oração.",ed_german:"Versão sem orações · Deutsch",ed_german_d:"Sem conteúdo de oração.",ed_christian_es:"Versão cristã · Español",ed_christian_es_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_pt_pt:"Versão cristã · Português",ed_christian_pt_pt_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_pt_br:"Versão cristã · Português",ed_christian_pt_br_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_es_mx:"Versão cristã · Español",ed_christian_es_mx_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_buddhist:"Versão budista · ไทย",ed_buddhist_d:"4 horários de oração diários.",ed_christian_fil:"Versão cristã · Filipino",ed_christian_fil_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_hi:"Versão cristã · हिन्दी",ed_christian_hi_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_hindu:"Versão hindu · हिन्दी",ed_hindu_d:"Horários de oração.",ed_islamic_fil:"Versão islâmica · Filipino",ed_islamic_fil_d:"Horários de oração com aviso por voz.",ed_islamic_id:"Versão islâmica · Bahasa Indonesia",ed_islamic_id_d:"Horários de oração com aviso por voz.",ed_islamic_ms:"Versão islâmica · Bahasa Melayu",ed_islamic_ms_d:"Horários de oração com aviso por voz.",ed_sikh:"Versão sikh · हिन्दी",ed_sikh_d:"Horários de oração.",ed_christian_am:"Versão cristã · አማርኛ",ed_christian_am_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_fr:"Versão cristã · Français",ed_christian_fr_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_ng:"Versão cristã · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_ss:"Versão cristã · Arabi Juba",ed_christian_ss_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_za:"Versão cristã · isiZulu · Afrikaans",ed_christian_za_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_islamic_am:"Versão islâmica · አማርኛ",ed_islamic_am_d:"Horários de oração com aviso por voz.",ed_islamic_ng_ha:"Versão islâmica · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"Horários de oração com aviso por voz."},
+"pt-BR":{tag:"Verifique um encaminhamento antes de confiar nele.",sub:"Feito para o seu celular. Algumas funções usam a internet.",yours:"É seu, para você — para as pessoas. Elghaly LLC",choose:"Escolha sua versão",ed_plain:"Versão sem oração",ed_plain_d:"Sem conteúdo de oração.",ed_christian:"Versão cristã",ed_christian_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_islamic:"Versão islâmica",ed_islamic_d:"Horários de oração + Adhan.",ed_chinese:"Versão chinesa · 中文版",ed_chinese_d:"Horários de oração chineses — em breve.",open:"Abrir",soon:"Em breve",lic:"© 2026 Wyndham Heaven (elghaly). Todos os direitos reservados.",warn:"Sem cópia, reutilização ou venda sem autorização por escrito. A autoria e as datas estão registradas na história pública deste projeto no GitHub.",ed_ru_christian:"Versão cristã · Русский",ed_ru_christian_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_ru_islamic:"Versão islâmica · Русский",ed_ru_islamic_d:"Horários de oração com aviso por voz.",ed_japanese:"Versão sem orações · 日本語",ed_japanese_d:"Sem conteúdo de oração.",ed_korean:"Versão sem orações · 한국어",ed_korean_d:"Sem conteúdo de oração.",ed_german:"Versão sem orações · Deutsch",ed_german_d:"Sem conteúdo de oração.",ed_christian_es:"Versão cristã · Español",ed_christian_es_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_pt_pt:"Versão cristã · Português",ed_christian_pt_pt_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_pt_br:"Versão cristã · Português",ed_christian_pt_br_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_es_mx:"Versão cristã · Español",ed_christian_es_mx_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_buddhist:"Versão budista · ไทย",ed_buddhist_d:"4 horários de oração diários.",ed_christian_fil:"Versão cristã · Filipino",ed_christian_fil_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_hi:"Versão cristã · हिन्दी",ed_christian_hi_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_hindu:"Versão hindu · हिन्दी",ed_hindu_d:"Horários de oração.",ed_islamic_fil:"Versão islâmica · Filipino",ed_islamic_fil_d:"Horários de oração com aviso por voz.",ed_islamic_id:"Versão islâmica · Bahasa Indonesia",ed_islamic_id_d:"Horários de oração com aviso por voz.",ed_islamic_ms:"Versão islâmica · Bahasa Melayu",ed_islamic_ms_d:"Horários de oração com aviso por voz.",ed_sikh:"Versão sikh · हिन्दी",ed_sikh_d:"Horários de oração.",ed_christian_am:"Versão cristã · አማርኛ",ed_christian_am_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_fr:"Versão cristã · Français",ed_christian_fr_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_ng:"Versão cristã · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_ss:"Versão cristã · Arabi Juba",ed_christian_ss_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_christian_za:"Versão cristã · isiZulu · Afrikaans",ed_christian_za_d:"4 orações diárias: matinas, terça, vésperas, completas.",ed_islamic_am:"Versão islâmica · አማርኛ",ed_islamic_am_d:"Horários de oração com aviso por voz.",ed_islamic_ng_ha:"Versão islâmica · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"Horários de oração com aviso por voz."},
+"es-MX":{tag:"Revisa un reenvío antes de confiar en él.",sub:"Hecho para tu celular. Algunas funciones usan internet.",yours:"Es tuyo, para ti — para la gente. Elghaly LLC",choose:"Elige tu edición",ed_plain:"Edición sin oración",ed_plain_d:"Sin contenido de oración.",ed_christian:"Edición cristiana",ed_christian_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_islamic:"Edición islámica",ed_islamic_d:"Horarios de oración + Adhan.",ed_chinese:"Edición china · 中文版",ed_chinese_d:"Horarios de oración chinos — próximamente.",open:"Abrir",soon:"Próximamente",lic:"© 2026 Wyndham Heaven (elghaly). Todos los derechos reservados.",warn:"Sin copia, reutilización ni venta sin permiso por escrito. La autoría y las fechas están registradas en la historia pública de este proyecto en GitHub.",ed_ru_christian:"Edición cristiana · Русский",ed_ru_christian_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_ru_islamic:"Edición islámica · Русский",ed_ru_islamic_d:"Horarios de oración con aviso por voz.",ed_japanese:"Edición sin oración · 日本語",ed_japanese_d:"Sin contenido de oración.",ed_korean:"Edición sin oración · 한국어",ed_korean_d:"Sin contenido de oración.",ed_german:"Edición sin oración · Deutsch",ed_german_d:"Sin contenido de oración.",ed_christian_es:"Edición cristiana · Español",ed_christian_es_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_pt_pt:"Edición cristiana · Português",ed_christian_pt_pt_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_pt_br:"Edición cristiana · Português",ed_christian_pt_br_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_es_mx:"Edición cristiana · Español",ed_christian_es_mx_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_buddhist:"Edición budista · ไทย",ed_buddhist_d:"4 horarios de oración diarios.",ed_christian_fil:"Edición cristiana · Filipino",ed_christian_fil_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_hi:"Edición cristiana · हिन्दी",ed_christian_hi_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_hindu:"Edición hindú · हिन्दी",ed_hindu_d:"Horarios de oración.",ed_islamic_fil:"Edición islámica · Filipino",ed_islamic_fil_d:"Horarios de oración con aviso por voz.",ed_islamic_id:"Edición islámica · Bahasa Indonesia",ed_islamic_id_d:"Horarios de oración con aviso por voz.",ed_islamic_ms:"Edición islámica · Bahasa Melayu",ed_islamic_ms_d:"Horarios de oración con aviso por voz.",ed_sikh:"Edición sij · हिन्दी",ed_sikh_d:"Horarios de oración.",ed_christian_am:"Edición cristiana · አማርኛ",ed_christian_am_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_fr:"Edición cristiana · Français",ed_christian_fr_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_ng:"Edición cristiana · Hausa · Yorùbá · Igbo",ed_christian_ng_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_ss:"Edición cristiana · Arabi Juba",ed_christian_ss_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_christian_za:"Edición cristiana · isiZulu · Afrikaans",ed_christian_za_d:"4 oraciones diarias: maitines, tercia, vísperas, completas.",ed_islamic_am:"Edición islámica · አማርኛ",ed_islamic_am_d:"Horarios de oración con aviso por voz.",ed_islamic_ng_ha:"Edición islámica · Hausa · Yorùbá · Igbo",ed_islamic_ng_ha_d:"Horarios de oración con aviso por voz."}
+};
+var CUR='ar';
+var LAND_LANG_STORE='satar-lang:landing';
+/* DEVICE-LANG: open in the phone owner's language on first load. A saved chip choice always wins; otherwise the device language is used when the landing has a pack for it, else Arabic stays. */
+function deviceLang(){var prefs=[];try{if(navigator.languages&&navigator.languages.length)prefs=navigator.languages;else if(navigator.language)prefs=[navigator.language];}catch(e){return null;}for(var i=0;i<prefs.length;i++){var tag=String(prefs[i]||'');if(!tag)continue;if(I18N[tag])return tag;var prim=tag.split('-')[0].toLowerCase();if(prim&&I18N[prim])return prim;}return null;}
+
+function greetKey(){var h=new Date().getHours();return h<12?'greetMorning':h<18?'greetAfternoon':'greetEvening';}
+function setGreet(){var g=document.getElementById('landGreet');if(!g)return;var d=I18N[CUR]||I18N.en;var k=greetKey();g.textContent=greetWithName(d[k]||I18N.en[k]||'');}
+function setLang(l){
+CUR=l;
+try{localStorage.setItem(LAND_LANG_STORE,l);}catch(e){}
+setGreet();
+document.documentElement.lang=l;
+document.documentElement.dir=(l==="ar")?"rtl":"ltr";
+var d=I18N[l]||I18N.en;
+var els=document.querySelectorAll("[data-i]");
+for(var i=0;i<els.length;i++){var k=els[i].getAttribute("data-i");if(d[k])els[i].textContent=d[k];}
+var bs=document.querySelectorAll(".langs button");
+for(var j=0;j<bs.length;j++){bs[j].className=(bs[j].getAttribute("data-lang")===l)?"on":"";}
+if(typeof obSyncLang==='function')obSyncLang(l);
+}
+var lbs=document.querySelectorAll(".langs button");
+for(var k=0;k<lbs.length;k++){lbs[k].addEventListener("click",function(){setLang(this.getAttribute("data-lang"));});}
+(function(){var start='ar';try{var saved=localStorage.getItem(LAND_LANG_STORE);if(saved&&I18N[saved])start=saved;else{var dl=deviceLang();if(dl)start=dl;}}catch(e){}setLang(start);})();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(function (rs) {
+    rs.forEach(function (r) { r.unregister(); });
+  });
+}
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); });
+</script>
+</body>
+</html>
