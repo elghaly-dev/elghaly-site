@@ -12,7 +12,6 @@
   <link rel="alternate" hreflang="en" href="https://elghaly.dev/terms.html">
   <link rel="alternate" hreflang="ru" href="https://elghaly.dev/ru/terms.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://elghaly.dev/zh/terms.html">
-  <link rel="alternate" hreflang="ar" href="https://elghaly.dev/ar/terms.html">
   <link rel="alternate" hreflang="x-default" href="https://elghaly.dev/terms.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="elghaly">
@@ -20,6 +19,7 @@
   <meta property="og:title" content="Условия обслуживания · elghaly">
   <meta property="og:description" content="Условия обслуживания для elghaly.dev и продуктов, которые продаёт elghaly.">
   <meta property="og:image" content="https://elghaly.dev/assets/art/og-home-1200x630.jpg?v=l2">
+  <meta property="og:image:alt" content="Elghaly — Linux servers and tools for Solana">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Условия обслуживания · elghaly">
   <meta name="twitter:description" content="Условия обслуживания для elghaly.dev и продуктов, которые продаёт elghaly.">
@@ -250,16 +250,6 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 @font-face {
-  /* Cairo for Arabic letters only; unicode-range means only a page
-     showing Arabic downloads it. */
-  font-family: "Cairo";
-  font-style: normal;
-  font-weight: 200 1000;
-  font-display: swap;
-  src: url("/fonts/cairo-arabic-wght.woff2") format("woff2");
-  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
-}
-@font-face {
   /* Cinzel, for the ELGHALY wordmark only: the six capitals it draws. */
   font-family: "Cinzel Wordmark";
   font-style: normal;
@@ -296,7 +286,7 @@
   --radius: 22px;
   --radius-sm: 20px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --font: "Outfit", "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
   --max: 72rem;
   --gutter: 1rem;
 }
@@ -1890,16 +1880,6 @@ main.policy strong {
   text-transform: uppercase;
 }
 
-/* ── Arabic and RTL ──────────────────────────────────────────────────── */
-/* Cairo everywhere Arabic or RTL is marked, upright, and with no
-   letter-spacing: tracking pulls joined Arabic letters apart. Placed last
-   so it wins over the decorative tracking on headings and buttons. */
-[lang="ar"],
-[dir="rtl"] {
-  font-family: "Cairo", "Geeza Pro", "Noto Naskh Arabic", Tahoma, sans-serif;
-  font-style: normal;
-  letter-spacing: 0;
-}
 </style>
   <!-- /inline:css/glass.css -->
   <link rel="preload" href="/fonts/cinzel-500-wordmark.woff2" as="font" type="font/woff2" crossorigin>
@@ -1924,13 +1904,12 @@ main.policy strong {
         <a href="/ru/#products">Продукты</a>
         <a href="https://chatting.elghaly.dev/">Chatting</a>
         <a href="/plumb">Plumb</a>
-        <a href="/quay">QUAY</a>
+        <a href="/quay">Quay</a>
       </nav>
       <nav class="lang-switch" aria-label="Language">
         <a class="lang-btn" href="/terms.html" hreflang="en" lang="en">English</a>
         <a class="lang-btn" href="/ru/terms.html" hreflang="ru" lang="ru" aria-current="page">Русский</a>
         <a class="lang-btn" href="/zh/terms.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
-        <a class="lang-btn" href="/ar/terms.html" hreflang="ar" lang="ar">العربية</a>
       </nav>
     </div>
   </header>
