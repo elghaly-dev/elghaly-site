@@ -26,7 +26,7 @@
     ".pm-main,.pm-more>summary{display:inline-flex;align-items:center;justify-content:center;" +
     "color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;white-space:nowrap}" +
     // Logical corners: the browser picks the outer edge from the text
-    // direction, so a language switch to Arabic needs no script to follow it.
+    // direction, so a right-to-left switch needs no script to follow it.
     ".pm-main{gap:.55rem;padding:0 1.1rem;border-start-start-radius:13px;" +
     "border-end-start-radius:13px;text-decoration:none}" +
     ".pm-more{display:flex;border-inline-start:1px solid rgba(127,127,127,.45)}" +
@@ -48,7 +48,7 @@
     "{background:rgba(127,127,127,.18);outline:none}" +
     ".pm-panel .pm-sub{font-size:.8rem;font-weight:400;opacity:.75}" +
     ".pm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}" +
-    // «الغالي»: the old eye in a gold ring with a violet glow, the name in gold.
+    // The old eye in a gold ring with a violet glow, the name in gold.
     ".pm-eye{position:relative;flex:none;width:26px;height:26px;border-radius:50%;background:#04040a;" +
     "box-shadow:0 0 0 1.5px #e2c27a,0 0 12px rgba(138,108,255,.55)}" +
     ".pm-eye img{position:absolute;inset:1px;width:24px;height:24px;border-radius:50%;mix-blend-mode:screen}" +
@@ -57,7 +57,7 @@
   // Drawn inline, so the button needs no image request and takes the text
   // colour of whatever page it sits on.
   // The house assistant's name. A label that carries it gets the eye and the name in gold.
-  var NAME = "\u0627\u0644\u063a\u0627\u0644\u064a";
+  var NAME = "Elghaly";
   var EYE = '<span class="pm-eye" aria-hidden="true"><img src="/assets/alghali-eye.webp" alt="" width="24" height="24"></span>';
   var SPARK =
     '<svg class="pm-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">' +
@@ -468,7 +468,7 @@
     main.innerHTML = (at > -1 ? EYE : SPARK) + "<span></span>";
     if (at > -1) {
       var span = main.lastChild, nm = document.createElement("span");
-      nm.className = "pm-name"; nm.lang = "ar"; nm.textContent = NAME;
+      nm.className = "pm-name"; nm.textContent = NAME;
       span.appendChild(document.createTextNode(text.slice(0, at)));
       span.appendChild(nm);
       span.appendChild(document.createTextNode(text.slice(at + NAME.length)));
