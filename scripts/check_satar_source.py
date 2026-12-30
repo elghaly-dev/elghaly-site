@@ -15,8 +15,8 @@ those lines joined together.
 
 A hand edit, an added file, or a removed file changes the hash and fails.
 This catches edits inside elghaly-site. It does not by itself prove that
-satar/ still matches the current 999 main; that comparison is the 999 CI
-step scripts/check-satar-drift.sh, which rebuilds 999 and compares.
+satar/ still matches the current 999 main. Updating satar/ is a deliberate
+re-sync from a local 999 checkout with scripts/sync-satar.sh.
 """
 import hashlib
 import pathlib
