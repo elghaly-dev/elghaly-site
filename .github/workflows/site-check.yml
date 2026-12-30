@@ -11,3 +11,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: House rules (HTML)
         run: python3 scripts/check_site_rules.py
+      - name: UI checks (375px overflow, broken links)
+        run: python3 scripts/check_ui.py
