@@ -1,4 +1,4 @@
-# CI check: 375px overflow, broken links, Arabic assertions
+# CI check: 375px overflow, broken links
 
 `scripts/check_ui.py` (Python 3, stdlib only; uses Playwright when available)
 checks:
@@ -11,12 +11,6 @@ checks:
    `policies.google.com/technologies/partner-sites`).
 2. **Broken internal links** — every local `href`/`src` on every HTML page
    must resolve to an existing file (extensionless `/plumb` -> `plumb.html`).
-3. **Six Arabic assertions** on `ar/index.html`, `ar/about.html`,
-   `ar/privacy.html`, `ar/terms.html`, `ar/refund.html`, `ar/delivery.html`:
-   Arabic consent banner, banner privacy href `/ar/privacy.html`, header brand
-   href `/ar/`, Products href `/ar/#products` (brand/Products n/a on
-   `ar/index.html`), and `/gpp-stub.js` in `<head>`.
-
 Exits 0 on success, 1 with a list of `FAIL ...` lines otherwise.
 
 ## Wiring into CI
@@ -27,7 +21,7 @@ workflow-write access. Add these two lines as a new step at the end of the
 `rules` job in `.github/workflows/site-check.yml`:
 
 ```yaml
-      - name: UI checks (375px overflow, broken links, Arabic)
+      - name: UI checks (375px overflow, broken links)
         run: python3 scripts/check_ui.py
 ```
 

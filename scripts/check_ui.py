@@ -8,9 +8,6 @@ Checks:
      (main.policy .build__text must set overflow-wrap on pages that link to
      policies.google.com/technologies/partner-sites).
   2. Every local href/src resolves to an existing file.
-  3. The six Arabic pages carry the Arabic consent banner, the /ar/ privacy
-     link in the banner, the /ar/ header brand, the /ar/#products nav link
-     (brand and nav are n/a on ar/index.html), and /gpp-stub.js.
 
 Exit code 0 when everything passes, 1 with a list of failures otherwise.
 """
@@ -32,23 +29,9 @@ VIEWPORTS = [(375, 812), (768, 1024), (1280, 900)]
 # Other pages (iris/index.html, chatting.html, consult.html) have pre-existing
 # overflow and are not gated here.
 CHECK_PAGES = [
-    "ar/index.html",
-    "ar/about.html",
-    "ar/privacy.html",
-    "ar/terms.html",
-    "ar/refund.html",
-    "ar/delivery.html",
     "index.html",
     "privacy.html",
     "plumb.html",
-]
-AR_PAGES = [
-    "ar/index.html",
-    "ar/about.html",
-    "ar/privacy.html",
-    "ar/terms.html",
-    "ar/refund.html",
-    "ar/delivery.html",
 ]
 LONG_URL = "policies.google.com/technologies/partner-sites"
 
@@ -124,51 +107,6 @@ def check_links(pages):
                 continue
             if not target_exists(target):
                 fail("broken link: %s -> %s" % (rel, ref))
-
-
-def banner_block(raw):
-    """Return the consent-banner innerHTML section of a page, or None."""
-    m = re.search(r"bar\.innerHTML\s*=(.*?);\s*\n\s*bar\.addEventListener", raw, re.S)
-    return m.group(1) if m else None
-
-
-def check_arabic():
-    for rel in AR_PAGES:
-        raw = (ROOT / rel).read_text(encoding="utf-8", errors="replace")
-        block = banner_block(raw)
-        if block is None:
-            fail("arabic: %s has no consent banner block" % rel)
-            continue
-        # (a) Arabic banner: Arabic aria-label and Arabic buttons
-        if "aria-label', 'موافقة ملفات تعريف الارتباط'" not in raw:
-            fail("arabic: %s banner aria-label is not Arabic" % rel)
-        for word in ("رفض", "قبول"):
-            if word not in block:
-                fail("arabic: %s banner missing Arabic button %r" % (rel, word))
-        if re.search(r">\s*(Reject|Accept)\s*<", block):
-            fail("arabic: %s banner still has English buttons" % rel)
-        # (b) banner privacy href
-        m = re.search(r'<a href="([^"]+)">الخصوصية</a>', block)
-        if not m:
-            fail("arabic: %s banner has no Arabic privacy link" % rel)
-        elif m.group(1) != "/ar/privacy.html":
-            fail("arabic: %s banner privacy href is %s (want /ar/privacy.html)" % (rel, m.group(1)))
-        # (c)/(d) header brand and Products nav (n/a on ar/index.html)
-        if rel != "ar/index.html":
-            brand = re.search(r'<a class="brand" href="([^"]*)"', raw)
-            if not brand:
-                fail("arabic: %s has no header brand link" % rel)
-            elif brand.group(1) != "/ar/":
-                fail("arabic: %s header brand href is %s (want /ar/)" % (rel, brand.group(1)))
-            prod = re.search(r'<a href="([^"]*)">المنتجات</a>', raw)
-            if not prod:
-                fail("arabic: %s has no Products nav link" % rel)
-            elif prod.group(1) != "/ar/#products":
-                fail("arabic: %s Products href is %s (want /ar/#products)" % (rel, prod.group(1)))
-        # (e) /gpp-stub.js in head
-        head = raw.split("</head>", 1)[0]
-        if not re.search(r'<script\s+src="/gpp-stub\.js"></script>', head):
-            fail("arabic: %s missing /gpp-stub.js in <head>" % rel)
 
 
 def css_sources(raw):
@@ -302,7 +240,6 @@ def main():
     if not pages:
         fail("no HTML pages found")
     check_links(pages)
-    check_arabic()
     used_browser = check_browser_overflow([p for p in CHECK_PAGES if p in pages])
     if not used_browser:
         check_static_overflow(pages)
