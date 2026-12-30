@@ -181,11 +181,28 @@ def main():
             if m:
                 errors.append("page-menu.js: banned word %r in %r" % (m.group(1), lit))
 
+    # satar/ must match the manifest written by scripts/sync-satar.sh.
+    # Called here so the existing rules job runs it, without editing
+    # .github/workflows/site-check.yml (Draft PR #36 adds lines there).
+    import subprocess
+    drift = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check_satar_source.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if drift.returncode != 0:
+        detail = (drift.stdout + drift.stderr).strip() or "check_satar_source.py failed"
+        for line in detail.splitlines():
+            errors.append(line[5:] if line.startswith("FAIL ") else line)
+
     for msg in errors:
         print("FAIL", msg)
     if errors:
         sys.exit(1)
     print("ok: elghaly.dev house rules")
+    if drift.returncode == 0 and drift.stdout.strip():
+        print(drift.stdout.strip())
 
 
 if __name__ == "__main__":
